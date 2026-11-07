@@ -61,9 +61,10 @@ Two agents never edit the same file. Each path has exactly one owner; everything
 | `.github/workflows/ci.yml` | contract (engine edits once to make harness required) | |
 | `scripts/run_testset.sh` | **engine** | hour-20 procedure |
 | `scripts/seed_demo.sh` | **product** | demo seed |
-| `README.md` | contract; sections link to per-track docs | **No track edits README directly** |
-| `docs/engine.md`, `docs/explain.md`, `docs/product.md`, `docs/lab.md` | the track | README links here |
-| `docs/plans/`, `docs/open-questions.md`, `docs/technical-summary.md`, `docs/demo.md` | contract / senior | demo.md = live-check order, commands, laptop checklist (§16) |
+| `README.md` | contract bootstrap, then the senior's final pass (§16 F3) | **No track edits README directly**; what a track would document goes in its PR descriptions |
+| `docs/demo.md` | engine (senior) | live-check order and commands, hour-20 procedure, laptop checklist |
+| `tests/fixtures/lab/README.md` | explain (lab) | subnet, phone model, WSL result, what was fixed between before and after |
+| `docs/plans/`, `docs/open-questions.md`, `docs/technical-summary.md` | contract / senior | |
 
 Cross-track imports allowed (read-only use): everyone imports `models`, `catalog`. `engine` imports `explain.device_type.guess_device_type` (stub provided by the contract). `api` imports `engine`, `explain`, `ai`, `history`. `explain`/`ai` import nothing from `engine` or `api`.
 
@@ -471,7 +472,7 @@ Rules of engagement, enforced by the runner (brief p. 6): only the hotspot subne
 | NFR-08 Accessibility | product | |
 | NFR-09 RO + EN | explain (findings) + product (UI chrome) | |
 | NFR-10 Reproducibility | contract (compose, README) + lab (fixtures) | |
-| Live check 1 Re-run | engine | `docs/engine.md` procedure |
+| Live check 1 Re-run | engine | `docs/demo.md` procedure |
 | Live check 2 Hands-on task | product | dashboard "most dangerous / do first" |
 | Live check 3 Explanations | explain + product | finding detail view |
 | Live check 4 Guardrail | engine (CLI) + product (UI) | |
@@ -481,7 +482,7 @@ Rules of engagement, enforced by the runner (brief p. 6): only the hotspot subne
 | Security yes/no: masked MACs | engine (mask at parse) + product (devices table, JSON) | |
 | Bonus: CIS Controls / OWASP IoT references | explain | `Explanation.references` |
 | Bonus: measured before/after in own lab | lab fixtures + product diff view | |
-| Bonus: RO explanation tested with a non-technical person | explain (X2) | `docs/explain.md` |
+| Bonus: RO explanation tested with a non-technical person | explain (X2) | X2 PR description |
 | Deliverable: 1-page technical summary | senior (§16) | `docs/technical-summary.md` |
 | Deliverable: pitch 5–7 min, ≥ 2 speakers, junior and senior | all (planned separately) | |
 | Deliverable: signed rules-of-engagement forms | humans at kickoff | |
@@ -498,7 +499,7 @@ Rules of engagement, enforced by the runner (brief p. 6): only the hotspot subne
 | C4 | `frontend/` Vite React TS scaffold, ESLint + `jsx-a11y`, proxy `/api` from `VITE_API_PROXY_TARGET`, `Dockerfile` | subagent B (Sonnet) | `npm run build` passes in container |
 | C5 | `docker-compose.yml`, `backend/Dockerfile`, `.env.example`, `.gitattributes`, `.gitignore`, `.dockerignore`, placeholder `lab/docker-compose.lab.yml` (`services: {}`) | orchestrator | `docker compose up` healthy on a Mac; `docker compose run --rm api uv run pytest` runs |
 | C6 | `ci.yml`, harness test, branch protection | orchestrator | first CI run: backend/frontend/gitleaks green, validation red-but-allowed |
-| C7 | README (setup, local dev, host scanner, link to track docs), `docs/open-questions.md` | orchestrator | reviewer can run everything from README alone |
+| C7 | README (setup, local dev, host scanner, link to `docs/demo.md`), `docs/open-questions.md` | orchestrator | reviewer can run everything from README alone |
 
 Acceptance: one human reviewer per laptop runs `cp .env.example .env && docker compose up` and sees the health endpoint; WSL laptop confirms hot reload.
 
@@ -536,10 +537,10 @@ Acceptance: one human reviewer per laptop runs `cp .env.example .env && docker c
 | # | Item | Who | When | Done when |
 |---|---|---|---|---|
 | F1 | Full rehearsal of the 7 live checks in the brief's order, timed (8 min) | all three | Sun 05:00 | each check passes from a cold `docker compose up`; the order and commands are in `docs/demo.md` |
-| F2 | 1-page technical summary: lab setup, architecture, assumptions, limitations, LLM use | senior, from `docs/engine.md`, `docs/explain.md`, `docs/product.md`, `docs/lab.md` | Sun 06:00 | `docs/technical-summary.md`, one printed page |
+| F2 | 1-page technical summary: lab setup, architecture, assumptions, limitations, LLM use | senior, from the tracks' PR descriptions and `tests/fixtures/lab/README.md` | Sun 06:00 | `docs/technical-summary.md`, one printed page |
 | F3 | README final pass: setup, live scan, file analysis (brief: README must explain all three) | senior | Sun 06:30 | a mentor can follow it on a clean laptop |
 | F4 | Local secret scan for live check 7: `brew install gitleaks` (or `docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest detect --source /repo -v`) | senior | Sun 06:30 | exit 0 on the demo Mac; command in README |
-| F5 | Lab scans incl. before/after pair in `tests/fixtures/lab/` | lab | Sat 15:00 (re-check Sun 06:00) | files present, documented in `docs/lab.md` |
+| F5 | Lab scans incl. before/after pair in `tests/fixtures/lab/` | lab | Sat 15:00 (re-check Sun 06:00) | files present, documented in `tests/fixtures/lab/README.md` |
 | F6 | Tag `rc` | senior | Sun 07:30 | CI green on `main` |
 | F7 | Test Set run, CSV + UI screenshot upload, tag `final` at upload time | senior + junior | Sun 08:00–08:45 | engine plan §5 |
 | F8 | Pitch: 5–7 min, problem, demo, numbers, trade-offs, next steps; at least two speakers, a junior and a senior; in English; if setup D was used, say so | all (planned separately) | rehearsed Sun 06:00–07:00 | |

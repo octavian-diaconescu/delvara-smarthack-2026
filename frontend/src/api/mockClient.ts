@@ -326,17 +326,22 @@ export function createMockClient(): ApiClient & { __reset: () => void; __inject:
     },
     async scopeCheck(target) {
       const allowed = inAllowedNet(target)
+      const isPublic = /^\d{1,3}(\.\d{1,3}){3}(\/\d{1,2})?$/.test(target.trim()) && !allowed
       const result: ScopeCheck = {
         allowed,
         target,
         allowlist: [ALLOWED_NET],
         reason_en: allowed
           ? `${target} is inside your own network (${ALLOWED_NET}).`
-          : `${target} is outside the allowed network (${ALLOWED_NET}); Delvara refuses it.`,
+          : isPublic
+            ? `${target} is a public address on the internet, not part of your own network (${ALLOWED_NET}). Delvara refuses it.`
+            : `${target} is outside the allowed network (${ALLOWED_NET}); Delvara refuses it.`,
         reason_ro: allowed
           ? `${target} se află în propria ta rețea (${ALLOWED_NET}).`
-          : `${target} este în afara rețelei permise (${ALLOWED_NET}); Delvara îl refuză.`,
-        network: allowed ? { interface: 'eth0', ip: '192.168.1.10', cidr: ALLOWED_NET, gateway: '192.168.1.1' } : null,
+          : isPublic
+            ? `${target} este o adresă publică de pe internet, nu face parte din propria ta rețea (${ALLOWED_NET}). Delvara o refuză.`
+            : `${target} este în afara rețelei permise (${ALLOWED_NET}); Delvara îl refuză.`,
+        network: { interface: 'wlan0', ip: '192.168.1.5', cidr: ALLOWED_NET, gateway: '192.168.1.1' },
       }
       return result
     },

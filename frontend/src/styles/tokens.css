@@ -30,6 +30,10 @@
   --severity-info-fg: #3f4852;
   --severity-info-bg: #eceff2;
 
+  /* Error panels (failed scan, refused target): icon + heading + text, never colour alone */
+  --error-fg: #8a0c20;
+  --error-bg: #ffe5e3;
+
   /* Score bands: good >= 80, needs attention 50-79, at risk < 50 */
   --score-good-fg: #0b5a2b;
   --score-good-bg: #d8f3e2;

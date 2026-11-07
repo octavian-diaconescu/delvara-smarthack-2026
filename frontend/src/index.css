@@ -595,3 +595,60 @@ dialog.modal h2 {
   color: var(--color-link);
   text-decoration: underline;
 }
+
+/* Errors, inbox and scope check */
+.error-panel {
+  border: 2px solid var(--error-fg);
+  background: var(--error-bg);
+  color: var(--error-fg);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.error-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 0;
+}
+.error-panel details {
+  margin-block: var(--space-3);
+}
+.error-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.error-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: var(--space-2) 0 0;
+}
+.error-panel a:not(.button) {
+  color: var(--error-fg);
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.status-line {
+  min-height: 1.5rem;
+  margin: var(--space-2) 0 0;
+}
+.scope-result {
+  margin-top: var(--space-4);
+}
+.scope-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+}
+.scope-refused {
+  color: var(--error-fg);
+}
+.scope-allowed {
+  color: var(--score-good-fg);
+}

@@ -2,6 +2,7 @@ import { api } from '../api'
 import { useApi } from '../api/useApi'
 import type { Config, Health, Lang } from '../api/types'
 import { Page } from '../components/Page'
+import { ScopeCheckPanel } from '../components/ScopeCheckPanel'
 import { Loaded } from '../components/StateViews'
 import { useLang, useT } from '../i18n'
 
@@ -31,7 +32,7 @@ export function SettingsPage() {
           </select>
         </div>
       </section>
-      {/* Extension point (P8): guardrail check panel goes here. */}
+      <ScopeCheckPanel />
       <section className="card" aria-labelledby="settings-about">
         <h2 id="settings-about">{t('settings.aboutTitle')}</h2>
         <Loaded state={about}>

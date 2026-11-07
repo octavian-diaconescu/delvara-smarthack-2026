@@ -29,10 +29,29 @@ function readStoredLang(): Lang {
   return DEFAULT_LANG
 }
 
+// ICU-style plurals: "{n, plural, one {# device} few {# dispozitive} other {# devices}}".
+// The category comes from Intl.PluralRules (Romanian has one / few / other); "#" is the number.
+const PLURAL = /\{(\w+), plural,((?:\s*\w+\s*\{[^{}]*\})+)\s*\}/g
+const PLURAL_FORM = /(\w+)\s*\{([^{}]*)\}/g
+const pluralRules: Partial<Record<Lang, Intl.PluralRules>> = {}
+
+function plural(lang: Lang, n: number, forms: string): string {
+  const map = new Map<string, string>()
+  for (const [, category, text] of forms.matchAll(PLURAL_FORM)) map.set(category, text)
+  const rules = (pluralRules[lang] ??= new Intl.PluralRules(lang))
+  const text = map.get(rules.select(n)) ?? map.get('other') ?? ''
+  return text.replace(/#/g, String(n))
+}
+
 export function translate(lang: Lang, key: DictKey, vars?: Record<string, string | number>): string {
   const text: string = dictionaries[lang][key]
   if (!vars) return text
-  return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match))
+  return text
+    .replace(PLURAL, (match, name: string, forms: string) => {
+      const n = vars[name]
+      return typeof n === 'number' ? plural(lang, n, forms) : match
+    })
+    .replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match))
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

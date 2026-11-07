@@ -41,12 +41,14 @@ export const en = {
   'dashboard.band.attention': 'Some devices have weak spots. Fix the steps below to be safer.',
   'dashboard.band.risk': 'Several devices can be reached in ways attackers use. Fix the steps below first.',
   'dashboard.band.none': 'This scan has no score.',
-  'dashboard.meta': '{file} · {date} · {devices} devices · {problems} problems found',
+  'dashboard.meta':
+    '{file} · {date} · {devices, plural, one {# device} other {# devices}} · {problems, plural, one {# problem found} other {# problems found}}',
   'dashboard.scoreOutOf': '/ 100',
   'dashboard.dangerTitle': 'Most dangerous device',
   'dashboard.dangerNoneTitle': 'No risky devices found',
   'dashboard.dangerNoneBody': 'None of the devices in this scan has a problem that needs fixing.',
-  'dashboard.risk': 'Risk: {points} points',
+  'dashboard.risk':
+    'Risk: {points, plural, one {# point} other {# points}}',
   'dashboard.why': 'Why: {title}',
   'dashboard.fixTitle': 'Do this first',
   'dashboard.fixOn': 'on {ip}',
@@ -64,7 +66,8 @@ export const en = {
 
   'findings.title': 'Findings',
   'findings.none': 'No problems found in this scan.',
-  'findings.points': '{points} points',
+  'findings.points':
+    '{points, plural, one {# point} other {# points}}',
   'drawer.close': 'Close',
   'drawer.steps': 'What to do',
   'drawer.evidence': 'What the scan saw',
@@ -76,7 +79,8 @@ export const en = {
   'report.unavailable': 'The report needs the Delvara server (not available with demo data).',
   'ask.title': 'Ask about this scan',
   'ask.label': 'Your question',
-  'ask.remaining': '{n} characters left',
+  'ask.remaining':
+    '{n, plural, one {# character left} other {# characters left}}',
   'ask.empty': 'Type a question first.',
   'ask.examples': 'Example questions',
   'ask.example1': 'Which device should I fix first?',
@@ -146,15 +150,23 @@ export const en = {
   'history.alertNewDevice': 'New device',
   'history.alertNewPort': 'New open port',
   'history.scoreLine': 'Score {before} → {after}',
+  'history.scoreLineSpoken': 'Score went from {before} to {after}',
+  'history.trendThen': ', then ',
   'history.scoreUp': 'Improved by {n}',
   'history.scoreDown': 'Got worse by {n}',
   'history.scoreSame': 'No change',
-  'history.chipFixed': '{n} problems fixed',
-  'history.chipNew': '{n} new problems',
-  'history.chipNewDevices': '{n} new devices',
-  'history.chipGone': '{n} devices gone',
-  'history.chipOpened': '{n} ports opened',
-  'history.chipClosed': '{n} ports closed',
+  'history.chipFixed':
+    '{n, plural, one {# problem fixed} other {# problems fixed}}',
+  'history.chipNew':
+    '{n, plural, one {# new problem} other {# new problems}}',
+  'history.chipNewDevices':
+    '{n, plural, one {# new device} other {# new devices}}',
+  'history.chipGone':
+    '{n, plural, one {# device gone} other {# devices gone}}',
+  'history.chipOpened':
+    '{n, plural, one {# port opened} other {# ports opened}}',
+  'history.chipClosed':
+    '{n, plural, one {# port closed} other {# ports closed}}',
   'history.noChanges': 'There are no differences between these two scans.',
   'history.fixedTitle': 'Fixed problems',
   'history.newTitle': 'New problems',
@@ -172,7 +184,8 @@ export const en = {
   'history.deleteCancel': 'Cancel',
   'history.deleteConfirm': 'Delete everything',
   'history.deleting': 'Deleting…',
-  'history.deleted': 'History deleted: {deleted} scans and {inbox} inbox files removed.',
+  'history.deleted':
+    'History deleted: {deleted, plural, one {# scan} other {# scans}} and {inbox, plural, one {# inbox file} other {# inbox files}} removed.',
 
   'settings.languageTitle': 'Language',
   'settings.languageHelp': 'Choose the language of the interface. Your choice is remembered on this device.',

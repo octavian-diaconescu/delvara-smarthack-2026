@@ -20,6 +20,9 @@ export function ScoreTrend({ scans }: { scans: ScanSummary[] }) {
   const okCount = ordered.filter((s) => s.ok && s.score !== null).length
   const errorWord = t('history.error')
   const sequence = ordered.map((s) => (s.ok && s.score !== null ? String(s.score) : errorWord)).join(' → ')
+  const spoken = ordered
+    .map((s) => (s.ok && s.score !== null ? String(s.score) : errorWord))
+    .join(t('history.trendThen'))
 
   const x = (i: number) => (ordered.length === 1 ? W / 2 : PAD_X + (i * (W - 2 * PAD_X)) / (ordered.length - 1))
   const y = (score: number) => PAD_TOP + ((100 - score) * (H - PAD_TOP - PAD_BOTTOM)) / 100
@@ -57,7 +60,10 @@ export function ScoreTrend({ scans }: { scans: ScanSummary[] }) {
       {okCount < 2 && ordered.length > 0 && <p className="muted">{t('history.trendNote')}</p>}
       <div data-testid="trend-text">
         <p>
-          <strong>{t('history.trendSequence', { scores: sequence })}</strong>
+          <strong aria-hidden="true">{t('history.trendSequence', { scores: sequence })}</strong>
+          <span className="visually-hidden">
+            {t('history.trendSequence', { scores: spoken })}
+          </span>
         </p>
         {/* The sequence line above is the text alternative; the per-scan table is on demand so the
             before/after comparison (live check 6) stays near the top of the page. */}

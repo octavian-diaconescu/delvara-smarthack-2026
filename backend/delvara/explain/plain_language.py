@@ -1,0 +1,65 @@
+"""Plain-language checks shared by the template tests and the LLM output filter.
+
+Plan 02 §1: summaries are at most 2 sentences (split on ``.``, ``!``, ``?``), steps are
+short, and the jargon words below are banned unless a plain gloss in parentheses follows
+them, e.g. ``firmware (built-in software)``.
+
+The gloss rule is applied per text unit (one explanation, one answer): the *first* time a
+term appears it must be glossed; later repeats of the same term are fine, the reader has
+already been told what it means.
+"""
+
+from __future__ import annotations
+
+import re
+
+BANNED_TERMS: tuple[str, ...] = (
+    "port",
+    "protocol",
+    "ssl",
+    "tls",
+    "cleartext",
+    "broker",
+    "snmp",
+    "upnp",
+    "rdp",
+    "vnc",
+    "smb",
+    "mqtt",
+    "rtsp",
+    "cve",
+    "firmware",
+    "daemon",
+    "banner",
+)
+
+_SENTENCE_END = re.compile(r"[.!?]+")
+# A word: letters (any alphabet, incl. Romanian diacritics), optionally joined by ' or -.
+_WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*|\d+(?:[.,]\d+)*")
+# A banned term at a word start, plus any suffix ("ports", "portul", "protocolul").
+_TERM = re.compile(r"\b(" + "|".join(BANNED_TERMS) + r")[^\W_]*", re.IGNORECASE)
+# The gloss: optional spaces, then "(" ... ")" containing at least one letter.
+_GLOSS = re.compile(r"\s*\([^()]*[^\W\d_][^()]*\)")
+
+
+def sentences(text: str) -> list[str]:
+    """Split on ``.``, ``!`` and ``?`` (plan 02 §1); empty pieces are dropped."""
+    return [s for s in (part.strip() for part in _SENTENCE_END.split(text)) if s]
+
+
+def words(text: str) -> list[str]:
+    return _WORD.findall(text)
+
+
+def jargon_violations(text: str) -> list[str]:
+    """Banned terms whose first appearance in ``text`` is not followed by a gloss."""
+    seen: set[str] = set()
+    bad: list[str] = []
+    for match in _TERM.finditer(text):
+        term = match.group(1).lower()
+        if term in seen:
+            continue
+        seen.add(term)
+        if not _GLOSS.match(text, match.end()):
+            bad.append(match.group(0))
+    return bad

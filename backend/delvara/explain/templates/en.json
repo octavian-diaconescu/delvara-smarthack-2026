@@ -1,0 +1,233 @@
+{
+  "findings": {
+    "TELNET_OPEN": {
+      "title": "Old-style remote login is open",
+      "summary": "Someone on your network could log into this device and read all it sends, even passwords, because this link is not encrypted (scrambled). It is an old feature that new devices do not need.",
+      "steps": [
+        "Open the device's settings page and turn off Telnet (remote login).",
+        "Update the device's software if you cannot find that option.",
+        "Replace the device, or unplug it when you do not use it, if Telnet stays on."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "RDP_EXPOSED": {
+      "title": "Remote control of a Windows computer is open",
+      "summary": "Windows Remote Desktop is on, so anyone on your network can try to guess the password and take full control of this computer. Attackers like it because one good guess gives them everything.",
+      "steps": [
+        "Turn off Remote Desktop in Windows Settings, under System, if nobody uses it.",
+        "Give the Windows account a long password that you use nowhere else.",
+        "Install all Windows updates.",
+        "Use a VPN (a private, protected link) if you need to reach this computer from outside."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "6.4", "title": "Require MFA for Remote Network Access"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "VNC_EXPOSED": {
+      "title": "Screen sharing is open",
+      "summary": "This device lets people see and control its screen over the network with VNC (a screen sharing tool). Many VNC setups have a weak password or none at all.",
+      "steps": [
+        "Turn off screen sharing in the device's settings if you do not use it.",
+        "Set a long password that you use nowhere else if you must keep it on.",
+        "Update the screen sharing app to the newest version."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "DB_EXPOSED": {
+      "title": "A database is open to the network",
+      "summary": "A database (a store of data) on this device takes connections from any device on your network. If it has a weak password or none, someone could read, change or delete all of its data.",
+      "steps": [
+        "Set the database to accept connections only from this device itself.",
+        "Turn on a password for the database and make it long.",
+        "Update the database software."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.4", "title": "Implement and Manage a Firewall on Servers"},
+        {"framework": "CIS", "id": "3.3", "title": "Configure Data Access Control Lists"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "CAMERA_STREAM_EXPOSED": {
+      "title": "Camera video can be watched over the network",
+      "summary": "This camera sends its live video over the network, and anyone on your network may be able to watch it. Many cameras come with no password, or a default one, for this video.",
+      "steps": [
+        "Change the camera's default password to a long one that you use nowhere else.",
+        "Turn on a password for the live video in the camera's app or settings page.",
+        "Update the camera's firmware (built-in software).",
+        "Turn off the live video link if you only watch the camera in its own app."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"},
+        {"framework": "CIS", "id": "4.7", "title": "Manage Default Accounts on Enterprise Assets and Software"}
+      ]
+    },
+    "OUTDATED_SERVICE": {
+      "title": "Old software with known security holes",
+      "summary": "This device runs an old version of a program that has known security holes. Attackers have ready-made tools for these old versions.",
+      "steps": [
+        "Update the program, or the whole device, to the newest version.",
+        "Turn the program off if you do not need it.",
+        "Replace the device if it no longer gets updates."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I5", "title": "Use of Insecure or Outdated Components"},
+        {"framework": "CIS", "id": "7.4", "title": "Perform Automated Application Patch Management"},
+        {"framework": "CIS", "id": "2.2", "title": "Ensure Authorized Software is Currently Supported"}
+      ]
+    },
+    "FTP_CLEARTEXT": {
+      "title": "File sharing without encryption",
+      "summary": "This device shares files with FTP (an old way to send files), which sends passwords and files without any scrambling. Someone on your network could copy your password and your files.",
+      "steps": [
+        "Turn off FTP in the device's settings if you do not use it.",
+        "Use SFTP (a safe way to send files) instead if you need to move files.",
+        "Change the password you used for FTP, because others may have seen it."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I7", "title": "Insecure Data Transfer and Storage"}
+      ]
+    },
+    "HTTP_ADMIN_CLEARTEXT": {
+      "title": "Settings page without encryption",
+      "summary": "This device's settings page is not encrypted (scrambled), so others on your network can read the password you type there. Anyone who gets that password controls the device.",
+      "steps": [
+        "Change the device's admin password to a long one that you use nowhere else.",
+        "Turn on HTTPS (the safe version of the page) in the settings, if the device has it.",
+        "Update the device's firmware (built-in software).",
+        "Open the settings page only from a home network you trust."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "OWASP-IoT", "id": "I3", "title": "Insecure Ecosystem Interfaces"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"}
+      ]
+    },
+    "SMB_EXPOSED": {
+      "title": "Windows file sharing is open",
+      "summary": "This device shares folders over the network with SMB (Windows file sharing). Old versions or weak passwords have let viruses spread through it from one computer to all the others.",
+      "steps": [
+        "Turn off file sharing if you do not need it.",
+        "Share only the folders you need, and protect them with a password.",
+        "Install the latest updates for this device."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "3.3", "title": "Configure Data Access Control Lists"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "MQTT_EXPOSED": {
+      "title": "Smart home messages are open",
+      "summary": "This device runs MQTT (a message system for smart home gadgets), and anyone on your network can connect to it. Someone could read your gadgets' messages or send fake ones, like turning things on or off.",
+      "steps": [
+        "Turn on a username and password in the smart home hub's message settings.",
+        "Turn on encryption (scrambling) for these messages if the hub offers it.",
+        "Update the hub's software."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"},
+        {"framework": "OWASP-IoT", "id": "I7", "title": "Insecure Data Transfer and Storage"},
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"}
+      ]
+    },
+    "UPNP_EXPOSED": {
+      "title": "Automatic network opening is on",
+      "summary": "This device uses UPnP (a feature that lets apps open your network by themselves). A harmful program on any of your devices could use it to open your network to the internet without asking you.",
+      "steps": [
+        "Open your router's settings page and turn off UPnP (automatic opening).",
+        "Check that your games and apps still work after that.",
+        "Set up by hand only the openings that an app really needs."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"}
+      ]
+    },
+    "SNMP_EXPOSED": {
+      "title": "Device status sharing is open",
+      "summary": "This device shares its status with SNMP (a way to read and change device settings over the network). The default password is often just the word public, so anyone on your network can read its details and sometimes change them.",
+      "steps": [
+        "Turn off status sharing in the device's settings if you do not use it.",
+        "Change its default password, often called the community name, to a long one.",
+        "Update the device's firmware (built-in software)."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "4.7", "title": "Manage Default Accounts on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"}
+      ]
+    },
+    "PRINTER_RAW_EXPOSED": {
+      "title": "Printer takes print jobs from anyone",
+      "summary": "This printer takes print jobs from any device on your network, and no password is needed. Someone could print junk on it or send commands that change its settings.",
+      "steps": [
+        "Turn off direct printing in the printer's settings page if you do not use it.",
+        "Set an admin password on the printer's settings page.",
+        "Update the printer's firmware (built-in software)."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"},
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"}
+      ]
+    },
+    "UNKNOWN_DEVICE": {
+      "title": "Unknown device on your network",
+      "summary": "A device on your network takes connections but does not show its maker or its name. Make sure you know what it is, because someone may have added it without asking.",
+      "steps": [
+        "Look at the list of connected devices in your router's app or settings page.",
+        "Find out what this device is, for example by unplugging your gadgets one by one.",
+        "Remove it and change your Wi-Fi password if you do not know it."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "1.1", "title": "Establish and Maintain Detailed Enterprise Asset Inventory"},
+        {"framework": "CIS", "id": "1.2", "title": "Address Unauthorized Assets"},
+        {"framework": "OWASP-IoT", "id": "I8", "title": "Lack of Device Management"}
+      ]
+    },
+    "SSH_OPEN": {
+      "title": "Safe remote login is on",
+      "summary": "This device lets people log in from the network with SSH (a safe remote login tool). It is encrypted, so it is usually fine, but a weak password could still let someone in.",
+      "steps": [
+        "Turn off SSH if nobody uses it.",
+        "Use a long password that you use nowhere else, or better, a login key.",
+        "Keep the device's software up to date."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"}
+      ]
+    }
+  },
+  "device_types": {
+    "router": "Router",
+    "camera": "Camera",
+    "printer": "Printer",
+    "nas": "Network storage",
+    "windows_pc": "Windows computer",
+    "laptop": "Laptop",
+    "phone": "Phone",
+    "smart_tv": "Smart TV",
+    "smart_hub": "Smart home hub",
+    "iot_device": "Smart gadget",
+    "server": "Server",
+    "single_board": "Mini computer",
+    "unknown": "Unknown device"
+  },
+  "generic": {
+    "cannot_answer": "The scan cannot answer this. It only shows devices, open ports (network doors into a device) and the problems found.",
+    "no_findings": "No problems were found."
+  }
+}

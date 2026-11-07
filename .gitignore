@@ -3,3 +3,4 @@ public_validation_set/
 *.pdf
 *.pptx
 *.zip
+.DS_Store

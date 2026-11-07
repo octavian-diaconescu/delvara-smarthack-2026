@@ -1,0 +1,184 @@
+{
+  "file": "V2_smart_home.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.1",
+      "mac_masked": "50:C7:BF:XX:XX:XX",
+      "vendor": "TP-Link",
+      "hostname": "router.lan",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "lighttpd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "TP-Link Router Admin"
+          }
+        },
+        {
+          "number": 1900,
+          "protocol": "udp",
+          "state": "open",
+          "service": "upnp",
+          "product": "MiniUPnP",
+          "version": "2.1",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.40",
+      "mac_masked": "C0:56:E3:XX:XX:XX",
+      "vendor": "Hikvision",
+      "hostname": "ipcam",
+      "device_type": "camera",
+      "ports": [
+        {
+          "number": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "Hikvision IP camera httpd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Camera Web Login"
+          }
+        },
+        {
+          "number": 554,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "rtsp",
+          "product": "Hikvision 7513 POE IP camera rtspd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.41",
+      "mac_masked": "B8:27:EB:XX:XX:XX",
+      "vendor": "Raspberry Pi Foundation",
+      "hostname": "smarthub",
+      "device_type": "smart_hub",
+      "ports": [
+        {
+          "number": 1883,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "mqtt",
+          "product": "Mosquitto",
+          "version": "2.0.18",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.50",
+      "mac_masked": "F4:F5:D8:XX:XX:XX",
+      "vendor": "Google",
+      "hostname": "living-room-tv",
+      "device_type": "smart_tv",
+      "ports": [
+        {
+          "number": 8008,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "Google Chromecast httpd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 8009,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ajp13",
+          "product": null,
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V2_smart_home.xml",
+      "ip": "192.168.1.1",
+      "port": 80,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/80 http (lighttpd) title \"TP-Link Router Admin\"",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V2_smart_home.xml",
+      "ip": "192.168.1.1",
+      "port": 1900,
+      "code": "UPNP_EXPOSED",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "udp/1900 upnp (MiniUPnP 2.1)",
+      "protocol": "udp"
+    },
+    {
+      "file": "V2_smart_home.xml",
+      "ip": "192.168.1.40",
+      "port": 80,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/80 http (Hikvision IP camera httpd) title \"Camera Web Login\"",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V2_smart_home.xml",
+      "ip": "192.168.1.40",
+      "port": 554,
+      "code": "CAMERA_STREAM_EXPOSED",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/554 rtsp (Hikvision 7513 POE IP camera rtspd)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V2_smart_home.xml",
+      "ip": "192.168.1.41",
+      "port": 1883,
+      "code": "MQTT_EXPOSED",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/1883 mqtt (Mosquitto 2.0.18)",
+      "protocol": "tcp"
+    }
+  ],
+  "score": 40,
+  "scan_started": "2026-11-01T09:09:25Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V2_smart_home.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

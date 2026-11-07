@@ -1,0 +1,160 @@
+{
+  "file": "V4_legacy.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.1",
+      "mac_masked": "A0:40:A0:XX:XX:XX",
+      "vendor": "Netgear",
+      "hostname": "gateway",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 23,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "telnet",
+          "product": "BusyBox telnetd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "mini_httpd",
+          "version": "1.19",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Router Setup"
+          }
+        },
+        {
+          "number": 161,
+          "protocol": "udp",
+          "state": "open",
+          "service": "snmp",
+          "product": "SNMPv1 server",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": "public",
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.60",
+      "mac_masked": "F8:BC:12:XX:XX:XX",
+      "vendor": "Dell",
+      "hostname": "oldsrv",
+      "device_type": "server",
+      "ports": [
+        {
+          "number": 21,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ftp",
+          "product": "vsftpd",
+          "version": "2.3.4",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.99",
+      "mac_masked": "02:1A:7D:XX:XX:XX",
+      "vendor": null,
+      "hostname": null,
+      "device_type": "unknown",
+      "ports": [
+        {
+          "number": 8888,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "sun-answerbook",
+          "product": null,
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.1",
+      "port": 23,
+      "code": "TELNET_OPEN",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/23 telnet (BusyBox telnetd)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.1",
+      "port": 80,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/80 http (mini_httpd 1.19) title \"Router Setup\"",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.1",
+      "port": 161,
+      "code": "SNMP_EXPOSED",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "udp/161 snmp (SNMPv1 server)",
+      "protocol": "udp"
+    },
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.60",
+      "port": 21,
+      "code": "FTP_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/21 ftp (vsftpd 2.3.4)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.60",
+      "port": 21,
+      "code": "OUTDATED_SERVICE",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/21 ftp (vsftpd 2.3.4) - on the outdated list",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V4_legacy.xml",
+      "ip": "192.168.1.99",
+      "port": null,
+      "code": "UNKNOWN_DEVICE",
+      "severity": "low",
+      "points": 5,
+      "evidence": "no vendor, no hostname; open: tcp/8888 sun-answerbook",
+      "protocol": null
+    }
+  ],
+  "score": 25,
+  "scan_started": "2026-11-02T05:58:51Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V4_legacy.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

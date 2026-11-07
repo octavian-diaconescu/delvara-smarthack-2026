@@ -1,0 +1,88 @@
+{
+  "file": "V1_home_basic.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.1",
+      "mac_masked": "50:C7:BF:XX:XX:XX",
+      "vendor": "TP-Link",
+      "hostname": "router.lan",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 53,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "domain",
+          "product": "dnsmasq",
+          "version": "2.89",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "lighttpd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Router Login"
+          }
+        },
+        {
+          "number": 443,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "lighttpd",
+          "version": null,
+          "tunnel": "ssl",
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Router Login"
+          }
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac_masked": "F8:BC:12:XX:XX:XX",
+      "vendor": "Dell",
+      "hostname": "laptop-ana",
+      "device_type": "laptop",
+      "ports": [],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.35",
+      "mac_masked": "8C:79:F5:XX:XX:XX",
+      "vendor": "Samsung",
+      "hostname": "galaxy-s23",
+      "device_type": "phone",
+      "ports": [],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V1_home_basic.xml",
+      "ip": "192.168.1.1",
+      "port": 80,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/80 http (lighttpd) title \"Router Login\"",
+      "protocol": "tcp"
+    }
+  ],
+  "score": 90,
+  "scan_started": "2026-11-02T07:16:50Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V1_home_basic.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "file": "V7_broken.xml",
+  "ok": false,
+  "error": "XML parse error: unclosed token: line 23, column 87",
+  "devices": [],
+  "findings": [],
+  "score": null,
+  "scan_started": null,
+  "nmap_args": null,
+  "analyzer_version": "0.1.0"
+}

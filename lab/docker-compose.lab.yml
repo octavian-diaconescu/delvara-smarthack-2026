@@ -1,0 +1,4 @@
+# Lab targets (owner: explain/lab track). Contract ships an empty placeholder so the
+# `include:` in docker-compose.yml resolves. Every lab service must carry
+# `profiles: ["lab"]` so a plain `docker compose up` never starts it.
+services: {}

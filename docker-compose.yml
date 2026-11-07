@@ -1,0 +1,41 @@
+name: delvara
+include:
+  - path: lab/docker-compose.lab.yml      # lab targets; only active with --profile lab (explain/lab track owns that file)
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, target: dev }
+    user: "${UID:-1000}:${GID:-1000}"     # non-root; set UID/GID in .env on Linux/WSL
+    command: uv run uvicorn delvara.api.app:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/backend/delvara
+    working_dir: /app                     # repo root, so `pytest backend/tests/...` paths work as written
+    env_file: .env
+    environment:
+      UV_PROJECT: /app/backend            # uv finds backend/pyproject.toml from the repo root
+      DELVARA_DATA_DIR: /data
+      DELVARA_INBOX_DIR: /data/inbox
+      WATCHFILES_FORCE_POLLING: "${WATCHFILES_FORCE_POLLING:-false}"
+    volumes:
+      - ./backend:/app/backend
+      - ./tests:/app/tests
+      - ./data:/data                     # git-ignored; history.sqlite + inbox/ live here
+      - api_venv:/app/backend/.venv      # container venv never mixes with the host's
+    ports: ["${API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    build: { context: frontend, target: dev }
+    user: "${UID:-1000}:${GID:-1000}"
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    environment:
+      VITE_API_PROXY_TARGET: http://api:8000
+      CHOKIDAR_USEPOLLING: "${CHOKIDAR_USEPOLLING:-false}"
+    volumes:
+      - ./frontend:/app
+      - web_node_modules:/app/node_modules
+    ports: ["${WEB_PORT:-5173}:5173"]
+    depends_on: { api: { condition: service_healthy } }
+volumes:
+  api_venv: {}
+  web_node_modules: {}

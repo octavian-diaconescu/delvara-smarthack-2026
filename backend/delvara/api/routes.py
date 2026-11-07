@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Body, File, Form, Query, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -96,6 +97,28 @@ class Deleted(BaseModel):
     inbox_files_deleted: int
 
 
+class ScanRecordView(ScanRecord):
+    """``ScanRecord`` plus a bilingual sentence for failed analyses (``result.ok == False``)."""
+
+    error_en: str | None = None
+    error_ro: str | None = None
+
+
+def _view(record: ScanRecord) -> ScanRecordView:
+    view = ScanRecordView(**record.model_dump())
+    if not record.result.ok:
+        detail = f" ({record.result.error})" if record.result.error else ""
+        view.error_en = (
+            f"The file {record.file} could not be analysed: it is not a complete, "
+            f"valid nmap XML file{detail}."
+        )
+        view.error_ro = (
+            f"Fișierul {record.file} nu a putut fi analizat: nu este un fișier nmap XML "
+            f"complet și valid{detail}."
+        )
+    return view
+
+
 # --------------------------------------------------------------------------- helpers
 
 
@@ -155,12 +178,12 @@ def config(request: Request) -> Config:
     )
 
 
-@router.post("/scans", response_model=ScanRecord, status_code=201)
+@router.post("/scans", response_model=ScanRecordView, status_code=201)
 async def upload_scan(
     request: Request,
     file: Annotated[UploadFile, File()],
     label: Annotated[str | None, Form(max_length=100)] = None,
-) -> ScanRecord:
+) -> ScanRecordView:
     services = _services(request)
     limit = services.settings.max_upload_bytes
     name = sanitize_file_name(file.filename)
@@ -171,8 +194,10 @@ async def upload_scan(
         if size > limit:
             raise too_large(limit)
         chunks.append(chunk)
-    result = services.analyze_bytes(b"".join(chunks), name)
-    return services.store.add(result, label or None)
+    # Analysis and SQLite are blocking: keep them off the event loop.
+    result = await run_in_threadpool(services.analyze_bytes, b"".join(chunks), name)
+    record = await run_in_threadpool(services.store.add, result, label or None)
+    return _view(record)
 
 
 @router.get("/scans", response_model=list[ScanSummary])
@@ -180,9 +205,9 @@ def list_scans(request: Request) -> list[dict]:
     return _services(request).store.summaries()
 
 
-@router.get("/scans/{scan_id}", response_model=ScanRecord)
-def get_scan(request: Request, scan_id: int) -> ScanRecord:
-    return _record(_services(request), scan_id)
+@router.get("/scans/{scan_id}", response_model=ScanRecordView)
+def get_scan(request: Request, scan_id: int) -> ScanRecordView:
+    return _view(_record(_services(request), scan_id))
 
 
 @router.get("/scans/{scan_id}/findings", response_model=list[FindingView])
@@ -267,10 +292,10 @@ def inbox(request: Request) -> list[InboxFile]:
     return sorted(files, key=lambda f: f.modified, reverse=True)
 
 
-@router.post("/inbox/{name}/import", response_model=ScanRecord, status_code=201)
+@router.post("/inbox/{name}/import", response_model=ScanRecordView, status_code=201)
 def inbox_import(
     request: Request, name: str, body: Annotated[ImportBody | None, Body()] = None
-) -> ScanRecord:
+) -> ScanRecordView:
     services = _services(request)
     # The name must be one of the listed files: no path parts, no traversal.
     path = _inbox_files(services).get(name)
@@ -279,7 +304,7 @@ def inbox_import(
     if path.stat().st_size > services.settings.max_upload_bytes:
         raise too_large(services.settings.max_upload_bytes)
     result = services.analyze_path(path, name)
-    return services.store.add(result, body.label if body and body.label else None)
+    return _view(services.store.add(result, body.label if body and body.label else None))
 
 
 @router.get("/scope/check", response_model=ScopeCheck)

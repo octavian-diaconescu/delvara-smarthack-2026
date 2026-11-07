@@ -228,6 +228,9 @@
   },
   "generic": {
     "cannot_answer": "Scanarea nu poate răspunde la asta. Arată doar dispozitivele, porturile (ușile prin care se intră în dispozitiv din rețea) deschise și problemele găsite.",
+    "label_named": "{type} ({name})",
+    "label_numbered": "{type} {vendor} #{n}",
+    "label_numbered_no_vendor": "{type} #{n}",
     "no_findings": "Nu a fost găsită nicio problemă."
   }
 }

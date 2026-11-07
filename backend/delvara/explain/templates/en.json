@@ -228,6 +228,9 @@
   },
   "generic": {
     "cannot_answer": "The scan cannot answer this. It only shows devices, open ports (network doors into a device) and the problems found.",
+    "label_named": "{type} ({name})",
+    "label_numbered": "{type} {vendor} #{n}",
+    "label_numbered_no_vendor": "{type} #{n}",
     "no_findings": "No problems were found."
   }
 }

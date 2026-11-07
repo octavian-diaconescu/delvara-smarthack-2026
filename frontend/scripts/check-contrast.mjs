@@ -31,6 +31,7 @@ for (const s of ['high', 'medium', 'low', 'info']) {
 for (const s of ['good', 'attention', 'risk', 'none']) {
   pairs.push([`score-${s}-fg`, `score-${s}-bg`, TEXT])
   pairs.push([`score-${s}-fg`, 'color-bg', TEXT])
+  pairs.push([`score-${s}-fg`, 'color-surface', TEXT]) // icon/heading on a card
 }
 
 function luminance(hex) {

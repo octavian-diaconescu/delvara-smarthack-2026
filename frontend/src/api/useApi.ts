@@ -18,8 +18,13 @@ export interface ApiState<T> {
 /**
  * Loads data with loading / error state. `load` must be stable (wrap in useCallback);
  * a new `load` or `reload()` starts a new request and shows the loading state again.
+ * With `keepPrevious`, the last successful data stays on screen while the new request runs
+ * (e.g. a language switch re-fetches explanations without blanking the page).
  */
-export function useApi<T>(load: () => Promise<T>): ApiState<T> {
+export function useApi<T>(
+  load: () => Promise<T>,
+  { keepPrevious = false }: { keepPrevious?: boolean } = {},
+): ApiState<T> {
   const [attempt, setAttempt] = useState(0)
   const [settled, setSettled] = useState<Settled<T> | null>(null)
 
@@ -40,8 +45,9 @@ export function useApi<T>(load: () => Promise<T>): ApiState<T> {
 
   const reload = useCallback(() => setAttempt((n) => n + 1), [])
   const current = settled !== null && settled.load === load && settled.attempt === attempt
+  const previous = keepPrevious && settled !== null ? settled.data : null
   return {
-    data: current ? settled.data : null,
+    data: current ? settled.data : previous,
     error: current ? settled.error : null,
     loading: !current,
     reload,

@@ -45,8 +45,15 @@ function placeholderExplanation(code: FindingCode, lang: Lang): Explanation {
     code,
     lang,
     title,
-    summary: `${title}. Placeholder explanation from demo data.`,
-    steps: ['Placeholder step: review this device and close the exposed service.'],
+    summary:
+      lang === 'ro'
+        ? `${title}. Explicație provizorie din datele demo.`
+        : `${title}. Placeholder explanation from demo data.`,
+    steps: [
+      lang === 'ro'
+        ? 'Pas provizoriu: verifică acest dispozitiv și oprește serviciul expus.'
+        : 'Placeholder step: review this device and close the exposed service.',
+    ],
     references: [],
     source: 'template',
   }
@@ -141,15 +148,17 @@ function inAllowedNet(target: string): boolean {
 }
 
 /** Fresh, independent in-memory client (tests create one per case). */
-export function createMockClient(): ApiClient {
+export function createMockClient(): ApiClient & { __reset: () => void } {
   const now = () => new Date().toISOString()
-  let records: ScanRecord[] = loadMockResults().map((result, i) => ({
-    id: i + 1,
-    file: result.file,
-    imported_at: result.scan_started ?? '2026-11-02T00:00:00Z',
-    label: null,
-    result,
-  }))
+  const initial = (): ScanRecord[] =>
+    loadMockResults().map((result, i) => ({
+      id: i + 1,
+      file: result.file,
+      imported_at: result.scan_started ?? '2026-11-02T00:00:00Z',
+      label: null,
+      result: structuredClone(result),
+    }))
+  let records: ScanRecord[] = initial()
   let nextId = records.length + 1
 
   const find = (id: number): ScanRecord => {
@@ -162,7 +171,11 @@ export function createMockClient(): ApiClient {
 
   const sortedFindings = (r: ScanRecord) => [...r.result.findings].sort(byRisk)
 
-  const client: ApiClient = {
+  const client: ApiClient & { __reset: () => void } = {
+    __reset() {
+      records = initial()
+      nextId = records.length + 1
+    },
     isMock: true,
     supportsReport: false,
     health: async () => ({ status: 'ok', version: 'mock' }),
@@ -228,10 +241,7 @@ export function createMockClient(): ApiClient {
           findings: [...findings].sort(byRisk),
         }))
         .sort(
-          (a, b) =>
-            b.risk_points - a.risk_points ||
-            b.findings.length - a.findings.length ||
-            a.ip.localeCompare(b.ip, undefined, { numeric: true }),
+          (a, b) => b.risk_points - a.risk_points || a.ip.localeCompare(b.ip, undefined, { numeric: true }),
         )
         .map<DeviceRisk>((d, i) => ({ ...d, rank: i + 1 }))
       const top = ranking[0] ?? null
@@ -309,4 +319,9 @@ export function createMockClient(): ApiClient {
   return client
 }
 
-export const mockClient: ApiClient = createMockClient()
+export const mockClient = createMockClient()
+
+/** Test helper: restore the shared mock client to its initial 8 scans. */
+export function __resetMocks(): void {
+  mockClient.__reset()
+}

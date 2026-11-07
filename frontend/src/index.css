@@ -317,3 +317,176 @@ select {
 .type-icon {
   flex: none;
 }
+
+/* Findings, drawer, Q&A, report */
+.small {
+  font-size: var(--font-size-sm);
+}
+.positive {
+  color: var(--score-good-fg);
+  font-weight: 600;
+}
+.report-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.button-disabled {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 2px dashed var(--color-border);
+  cursor: not-allowed;
+}
+.finding-group {
+  margin-bottom: var(--space-4);
+}
+.finding-group h3 {
+  margin-bottom: var(--space-2);
+}
+.finding-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.finding-row {
+  width: 100%;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+}
+.finding-row:hover {
+  border-color: var(--color-accent);
+}
+.finding-title {
+  font-weight: 600;
+  flex: 1 1 12rem;
+}
+.evidence {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ref-list .badge {
+  white-space: normal;
+}
+
+dialog.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  max-height: none;
+  width: min(36rem, 100vw);
+  max-width: none;
+  border: 0;
+  border-left: 2px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-y: auto;
+}
+dialog.drawer::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.drawer-panel {
+  padding: var(--space-4) var(--space-5) var(--space-6);
+}
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.drawer-header h2 {
+  margin-top: 0;
+}
+.drawer-header button {
+  flex: none;
+}
+.drawer-tools {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* The header layout reorders the toggle; inside the drawer keep visual order = DOM order. */
+.drawer-tools .lang-toggle {
+  order: 0;
+}
+.drawer h3 {
+  font-size: var(--font-size-lg);
+  margin-top: var(--space-4);
+}
+@media (max-width: 40rem) {
+  dialog.drawer {
+    width: 100vw;
+    border-left: 0;
+  }
+}
+body:has(dialog.drawer[open]) {
+  overflow: hidden;
+}
+
+.ask-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 40rem;
+}
+.ask-form textarea {
+  font: inherit;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.ask-form p {
+  margin: 0;
+}
+.field-error {
+  color: var(--severity-high-fg);
+  font-weight: 600;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  border-radius: var(--radius-pill);
+}
+.answer-region {
+  margin-top: var(--space-4);
+  max-width: 40rem;
+}
+.answer-neutral {
+  border-style: dashed;
+  border-width: 2px;
+  border-color: var(--color-border);
+}
+.answer h3 {
+  margin-top: 0;
+}

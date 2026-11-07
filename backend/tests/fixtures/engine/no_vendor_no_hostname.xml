@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX case.xml 10.0.0.0/28" start="1793599131" version="7.94" xmloutputversion="1.05">
+<host><status state="up"/><address addr="10.0.0.9" addrtype="ipv4"/><address addr="02:1A:7D:96:B9:62" addrtype="mac"/><hostnames></hostnames><ports>
+<port protocol="tcp" portid="8888"><state state="open"/><service name="sun-answerbook"/></port>
+</ports></host>
+</nmaprun>

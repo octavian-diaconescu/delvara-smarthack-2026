@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX case.xml 10.0.0.0/28" start="1793599131" version="7.94" xmloutputversion="1.05">
+<host><status state="up"/><address addr="10.0.0.2" addrtype="ipv4"/><address addr="aa:bb:cc:dd:ee:ff" addrtype="mac" vendor="Acme"/><hostnames><hostname name="box" type="PTR"/></hostnames><ports>
+<port protocol="tcp" portid="80"><state state="open"/><service name="ht

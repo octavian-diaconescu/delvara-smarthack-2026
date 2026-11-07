@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.report_title }}</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  :root { --ink: #1d232a; --muted: #5b6672; --line: #d9dee3; --good: #1f7a3d; --mid: #9a6400; --bad: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; color: var(--ink); background: #fff;
+         font: 9.5pt/1.3 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 190mm; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+           border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
+  h1 { font-size: 15pt; margin: 0; }
+  h2 { font-size: 11pt; margin: 10px 0 3px; }
+  .score { text-align: right; }
+  .score b { font-size: 22pt; display: block; line-height: 1; }
+  .good b { color: var(--good); } .mid b { color: var(--mid); } .bad b { color: var(--bad); }
+  .muted { color: var(--muted); }
+  .first { border: 1px solid var(--ink); border-radius: 6px; padding: 6px 10px; }
+  .first p { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+  th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  td.device { width: 26%; font-weight: 600; }
+  .title { font-weight: 600; }
+  .sev { display: inline-block; font-size: 7.5pt; padding: 0 5px; border-radius: 8px;
+         border: 1px solid currentColor; margin-left: 4px; font-weight: 600; }
+  .sev-high { color: var(--bad); } .sev-medium { color: var(--mid); }
+  .sev-low, .sev-info { color: var(--muted); }
+  ol { margin: 2px 0 0; padding-left: 16px; }
+  .refs { font-size: 8pt; color: var(--muted); }
+  .info { font-size: 9pt; }
+  footer { margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--line);
+           font-size: 8pt; color: var(--muted); }
+  @media print { body { padding: 0; } tr, .first { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>{{ t.report_title }}</h1>
+      <div class="muted">{{ file }}{% if scan_date %} · {{ scan_date }}{% endif %}</div>
+    </div>
+    {% if score is not none %}
+    <div class="score {{ score_class }}">
+      <span class="muted">{{ t.report_score }}</span>
+      <b>{{ score }}<span class="muted" style="font-size:11pt">/100</span></b>
+    </div>
+    {% endif %}
+  </header>
+
+  {% if failed %}
+  <p>{{ t.report_failed }}</p>
+  {% else %}
+
+  {% if top %}
+  <section class="first">
+    <p><span class="muted">{{ t.report_top_device }}:</span> <b>{{ top.device }}</b>
+       <span class="muted">({{ top.points }} {{ t.report_points }})</span></p>
+    <p><span class="muted">{{ t.report_first_fix }}:</span> <b>{{ top.title }}.</b> {{ top.step }}</p>
+  </section>
+  {% endif %}
+
+  <h2>{{ t.report_findings }}</h2>
+  {% if rows %}
+  <table>
+    <thead><tr><th>{{ t.report_device }}</th><th>{{ t.report_problem }}</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td class="device">{% for d in row.devices %}{{ d }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+        <td>
+          <span class="title">{{ row.title }}</span><span class="sev sev-{{ row.severity }}">{{ row.points }}</span>
+          <span class="refs">· {{ t.report_references }}: {{ row.refs }}{% if row.llm %} · {{ t.report_source_llm }}{% endif %}</span>
+          <div>{{ row.summary }}</div>
+          <ol>{% for step in row.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>{{ t.no_findings }}</p>
+  {% endif %}
+
+  {% if info %}
+  <p class="info"><span class="muted">{{ t.report_info }}:</span>
+    {% for item in info %}{{ item.device }}: {{ item.title }}{% if not loop.last %}; {% endif %}{% endfor %}</p>
+  {% endif %}
+
+  {% if diff %}
+  <h2>{{ t.report_before_after }}</h2>
+  <table>
+    <tbody>
+      <tr><th>{{ t.report_score }}</th>
+          <td>{{ diff.score_prev if diff.score_prev is not none else "-" }} → <b>{{ diff.score_curr if diff.score_curr is not none else "-" }}</b></td></tr>
+      <tr><th>{{ t.report_fixed }}</th>
+          <td>{% for item in diff.resolved %}{{ item }}{% if not loop.last %}<br>{% endif %}{% else %}-{% endfor %}</td></tr>
+      <tr><th>{{ t.report_new }}</th>
+          <td>{% for item in diff.new %}{{ item }}{% if not loop.last %}<br>{% endif %}{% else %}-{% endfor %}</td></tr>
+      {% if diff.new_devices %}
+      <tr><th>{{ t.report_new_devices }}</th><td>{{ diff.new_devices | join(", ") }}</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% endif %}
+
+  <footer>{{ footer }}</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every job runs the same containers the team runs locally (docker-compose.yml).
+# The containers run as uid 1000; the runner's checkout belongs to another uid, so each
+# job makes the checkout writable (pytest/ruff caches, frontend dist/) - CI only.
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare .env and writable checkout
+        run: cp .env.example .env && mkdir -p data && chmod -R a+rwX .
+      - run: docker compose build api
+      - name: Unit tests
+        run: docker compose run --rm --no-deps api uv run pytest backend/tests/unit -q
+      - name: Ruff
+        run: docker compose run --rm --no-deps api uv run ruff check backend tests/fixtures/mocks
+
+  validation:
+    runs-on: ubuntu-latest
+    # Red-but-allowed until the engine lands; engine PR `engine/rules` removes this line.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare .env and writable checkout
+        run: cp .env.example .env && mkdir -p data && chmod -R a+rwX .
+      - run: docker compose build api
+      - name: Validation harness
+        run: docker compose run --rm --no-deps api uv run pytest backend/tests/validation -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare .env and writable checkout
+        run: cp .env.example .env && chmod -R a+rwX .
+      - run: docker compose build web
+      - name: Lint and build
+        run: docker compose run --rm --no-deps web sh -c "npm run lint && npm run build"
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

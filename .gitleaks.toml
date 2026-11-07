@@ -1,0 +1,11 @@
+# CI secret scan (gitleaks-action reads this file). Default rules plus formats they miss.
+title = "delvara"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "google-aq-api-key"
+description = "Google API key, AQ. format (Gemini / Vertex AI)"
+regex = '''\bAQ\.[A-Za-z0-9_\-]{30,}'''
+keywords = ["aq."]

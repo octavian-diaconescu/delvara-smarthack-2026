@@ -4,3 +4,20 @@
 *.pptx
 *.zip
 .DS_Store
+
+# Secrets and local data (NFR-01, NFR-02)
+.env
+data/
+*.sqlite
+out/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node
+node_modules/
+dist/

@@ -1,0 +1,53 @@
+{
+  "file": "V6b_after.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.1",
+      "mac_masked": "50:C7:BF:XX:XX:XX",
+      "vendor": "TP-Link",
+      "hostname": "router.lan",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 443,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "lighttpd",
+          "version": null,
+          "tunnel": "ssl",
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Router Login"
+          }
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac_masked": "54:E1:AD:XX:XX:XX",
+      "vendor": "Lenovo",
+      "hostname": "laptop-ioana",
+      "device_type": "laptop",
+      "ports": [],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.30",
+      "mac_masked": "24:0A:C4:XX:XX:XX",
+      "vendor": "Espressif",
+      "hostname": "plug-kitchen",
+      "device_type": "iot_device",
+      "ports": [],
+      "status": "up"
+    }
+  ],
+  "findings": [],
+  "score": 100,
+  "scan_started": "2026-11-02T08:55:33Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V6b_after.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

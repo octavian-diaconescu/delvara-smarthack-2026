@@ -1,0 +1,201 @@
+{
+  "file": "V3_small_office.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.10",
+      "mac_masked": "3C:D9:2B:XX:XX:XX",
+      "vendor": "HP",
+      "hostname": "office-printer",
+      "device_type": "printer",
+      "ports": [
+        {
+          "number": 631,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ipp",
+          "product": "CUPS",
+          "version": "2.4",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 9100,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "jetdirect",
+          "product": null,
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac_masked": "00:11:32:XX:XX:XX",
+      "vendor": "Synology",
+      "hostname": "nas",
+      "device_type": "nas",
+      "ports": [
+        {
+          "number": 22,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ssh",
+          "product": "OpenSSH",
+          "version": "8.9p1",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 139,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "netbios-ssn",
+          "product": "Samba smbd",
+          "version": "4.15",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 445,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "microsoft-ds",
+          "product": "Samba smbd",
+          "version": "4.15",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.30",
+      "mac_masked": "F8:BC:12:XX:XX:XX",
+      "vendor": "Dell",
+      "hostname": "desk-01",
+      "device_type": "windows_pc",
+      "ports": [
+        {
+          "number": 3389,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ms-wbt-server",
+          "product": "Microsoft Terminal Services",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.40",
+      "mac_masked": "F8:BC:12:XX:XX:XX",
+      "vendor": "Dell",
+      "hostname": "srv-db",
+      "device_type": "server",
+      "ports": [
+        {
+          "number": 22,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ssh",
+          "product": "OpenSSH",
+          "version": "8.4p1 Debian 5+deb11u3",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        },
+        {
+          "number": 3306,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "mysql",
+          "product": "MySQL",
+          "version": "8.0.36",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.10",
+      "port": 9100,
+      "code": "PRINTER_RAW_EXPOSED",
+      "severity": "low",
+      "points": 5,
+      "evidence": "tcp/9100 jetdirect",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.20",
+      "port": 22,
+      "code": "SSH_OPEN",
+      "severity": "info",
+      "points": 0,
+      "evidence": "tcp/22 ssh (OpenSSH 8.9p1)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.20",
+      "port": 445,
+      "code": "SMB_EXPOSED",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/445 microsoft-ds (Samba smbd 4.15)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.30",
+      "port": 3389,
+      "code": "RDP_EXPOSED",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/3389 ms-wbt-server (Microsoft Terminal Services)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.40",
+      "port": 22,
+      "code": "SSH_OPEN",
+      "severity": "info",
+      "points": 0,
+      "evidence": "tcp/22 ssh (OpenSSH 8.4p1 Debian 5+deb11u3)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V3_small_office.xml",
+      "ip": "192.168.1.40",
+      "port": 3306,
+      "code": "DB_EXPOSED",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/3306 mysql (MySQL 8.0.36)",
+      "protocol": "tcp"
+    }
+  ],
+  "score": 45,
+  "scan_started": "2026-11-02T09:25:06Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V3_small_office.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

@@ -1,0 +1,107 @@
+{
+  "file": "V6a_before.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.1",
+      "mac_masked": "50:C7:BF:XX:XX:XX",
+      "vendor": "TP-Link",
+      "hostname": "router.lan",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "lighttpd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Router Login"
+          }
+        },
+        {
+          "number": 1900,
+          "protocol": "udp",
+          "state": "open",
+          "service": "upnp",
+          "product": "MiniUPnP",
+          "version": "2.1",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.20",
+      "mac_masked": "54:E1:AD:XX:XX:XX",
+      "vendor": "Lenovo",
+      "hostname": "laptop-ioana",
+      "device_type": "laptop",
+      "ports": [],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.30",
+      "mac_masked": "24:0A:C4:XX:XX:XX",
+      "vendor": "Espressif",
+      "hostname": "plug-kitchen",
+      "device_type": "iot_device",
+      "ports": [
+        {
+          "number": 23,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "telnet",
+          "product": "BusyBox telnetd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V6a_before.xml",
+      "ip": "192.168.1.1",
+      "port": 80,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/80 http (lighttpd) title \"Router Login\"",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V6a_before.xml",
+      "ip": "192.168.1.1",
+      "port": 1900,
+      "code": "UPNP_EXPOSED",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "udp/1900 upnp (MiniUPnP 2.1)",
+      "protocol": "udp"
+    },
+    {
+      "file": "V6a_before.xml",
+      "ip": "192.168.1.30",
+      "port": 23,
+      "code": "TELNET_OPEN",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/23 telnet (BusyBox telnetd)",
+      "protocol": "tcp"
+    }
+  ],
+  "score": 60,
+  "scan_started": "2026-11-02T08:24:01Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V6a_before.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

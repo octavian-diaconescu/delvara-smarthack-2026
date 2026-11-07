@@ -1,0 +1,152 @@
+{
+  "file": "V5_nonstandard_ports.xml",
+  "ok": true,
+  "error": null,
+  "devices": [
+    {
+      "ip": "192.168.1.5",
+      "mac_masked": "24:0A:C4:XX:XX:XX",
+      "vendor": "Espressif",
+      "hostname": "plug-1",
+      "device_type": "iot_device",
+      "ports": [
+        {
+          "number": 2323,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "telnet",
+          "product": "BusyBox telnetd",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.6",
+      "mac_masked": "3C:EF:8C:XX:XX:XX",
+      "vendor": "Dahua",
+      "hostname": "nvr",
+      "device_type": "camera",
+      "ports": [
+        {
+          "number": 8081,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "nginx",
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Admin Panel"
+          }
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.7",
+      "mac_masked": "B8:27:EB:XX:XX:XX",
+      "vendor": "Raspberry Pi Foundation",
+      "hostname": "cache",
+      "device_type": "single_board",
+      "ports": [
+        {
+          "number": 6380,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "redis",
+          "product": "Redis key-value store",
+          "version": "7.2.4",
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.8",
+      "mac_masked": "24:5A:4C:XX:XX:XX",
+      "vendor": "Ubiquiti",
+      "hostname": "access-point",
+      "device_type": "router",
+      "ports": [
+        {
+          "number": 8443,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "nginx",
+          "version": null,
+          "tunnel": "ssl",
+          "extrainfo": null,
+          "scripts": {
+            "http-title": "Admin Login"
+          }
+        }
+      ],
+      "status": "up"
+    },
+    {
+      "ip": "192.168.1.9",
+      "mac_masked": "F8:BC:12:XX:XX:XX",
+      "vendor": "Dell",
+      "hostname": "db-backup",
+      "device_type": "server",
+      "ports": [
+        {
+          "number": 3306,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": "mysql",
+          "product": null,
+          "version": null,
+          "tunnel": null,
+          "extrainfo": null,
+          "scripts": {}
+        }
+      ],
+      "status": "up"
+    }
+  ],
+  "findings": [
+    {
+      "file": "V5_nonstandard_ports.xml",
+      "ip": "192.168.1.5",
+      "port": 2323,
+      "code": "TELNET_OPEN",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/2323 telnet (BusyBox telnetd)",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V5_nonstandard_ports.xml",
+      "ip": "192.168.1.6",
+      "port": 8081,
+      "code": "HTTP_ADMIN_CLEARTEXT",
+      "severity": "medium",
+      "points": 10,
+      "evidence": "tcp/8081 http (nginx) title \"Admin Panel\"",
+      "protocol": "tcp"
+    },
+    {
+      "file": "V5_nonstandard_ports.xml",
+      "ip": "192.168.1.7",
+      "port": 6380,
+      "code": "DB_EXPOSED",
+      "severity": "high",
+      "points": 20,
+      "evidence": "tcp/6380 redis (Redis key-value store 7.2.4)",
+      "protocol": "tcp"
+    }
+  ],
+  "score": 50,
+  "scan_started": "2026-11-02T09:39:09Z",
+  "nmap_args": "nmap -sS -sU -sV --script http-title -oX V5_nonstandard_ports.xml 192.168.1.0/24",
+  "analyzer_version": "0.1.0"
+}

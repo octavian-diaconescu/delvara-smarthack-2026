@@ -33,7 +33,8 @@ BANNED_TERMS: tuple[str, ...] = (
     "banner",
 )
 
-_SENTENCE_END = re.compile(r"[.!?]+")
+# A dot between two digits is a version number ("8.0.36"), not the end of a sentence.
+_SENTENCE_END = re.compile(r"[.!?]+(?!\d)|(?<!\d)[.!?]+")
 # A word: letters (any alphabet, incl. Romanian diacritics), optionally joined by ' or -.
 _WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*|\d+(?:[.,]\d+)*")
 # A banned term at a word start, plus any suffix ("ports", "portul", "firmware-ul").

@@ -1,8 +1,8 @@
 """``delvara`` console entry point (owner: engine; contract ships the skeleton).
 
-    uv run delvara analyze <folder> --out <dir>   # FR-15: findings.csv + scores.csv
-    uv run delvara net                            # FR-01: interface, subnet, gateway
-    uv run delvara scan --confirm                 # FR-02/FR-04: host-only live scan
+uv run delvara analyze <folder> --out <dir>   # FR-15: findings.csv + scores.csv
+uv run delvara net                            # FR-01: interface, subnet, gateway
+uv run delvara scan --confirm                 # FR-02/FR-04: host-only live scan
 """
 
 from __future__ import annotations

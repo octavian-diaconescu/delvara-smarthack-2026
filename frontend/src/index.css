@@ -1,14 +1,259 @@
-:root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light dark;
+@import './styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 16px; respects the user's browser setting */
 }
 
 body {
   margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 var(--space-4);
+}
+h1 {
+  font-size: var(--font-size-2xl);
+}
+h2 {
+  font-size: var(--font-size-xl);
+  margin-top: var(--space-5);
+}
+
+a {
+  color: var(--color-link);
+}
+
+/* Visible focus for every interactive element, >= 3:1 against the page background. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Programmatic focus targets (h1, main: tabindex=-1, not interactive) get no ring when focus
+   is moved there by script after a navigation; real controls keep their ring. */
+main:focus,
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-radius: var(--radius-sm);
+  transform: translateY(-300%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.mock-banner {
+  background: var(--color-banner-bg);
+  color: var(--color-banner-text);
+  padding: var(--space-2) var(--space-4);
+  text-align: center;
+  font-weight: 600;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.app-name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-right: auto;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.site-nav a:hover {
+  text-decoration: underline;
+}
+.site-nav a[aria-current='page'] {
+  font-weight: 700;
+  border-bottom-color: var(--color-accent);
+}
+.lang-toggle {
+  display: flex;
+  gap: var(--space-1);
+  order: 3;
+  margin-left: auto;
+}
+
+button,
+.button {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-accent);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+button[aria-pressed='true'],
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 main {
-  max-width: 40rem;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+th {
+  background: var(--color-surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  max-width: 28rem;
+}
+input,
+select {
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-high,
+.badge-risk {
+  background: var(--severity-high-bg);
+  color: var(--severity-high-fg);
+}
+.badge-medium,
+.badge-attention {
+  background: var(--severity-medium-bg);
+  color: var(--severity-medium-fg);
+}
+.badge-low {
+  background: var(--severity-low-bg);
+  color: var(--severity-low-fg);
+}
+.badge-info,
+.badge-none {
+  background: var(--severity-info-bg);
+  color: var(--severity-info-fg);
+}
+.badge-good {
+  background: var(--score-good-bg);
+  color: var(--score-good-fg);
+}
+.score-big {
+  font-size: var(--font-size-score);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-right: var(--space-3);
+}
+.error-box {
+  border: 2px solid var(--severity-high-fg);
+  background: var(--severity-high-bg);
+  color: var(--severity-high-fg);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.error-box button {
+  margin-top: var(--space-2);
 }

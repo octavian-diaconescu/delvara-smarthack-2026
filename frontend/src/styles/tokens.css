@@ -1,0 +1,69 @@
+/*
+ * Design tokens (light theme only). Every colour pair used for text is checked by
+ * `npm run check:contrast` (scripts/check-contrast.mjs reads this file): add a pair there
+ * whenever you add a text/background combination. Colours must be 6-digit hex.
+ */
+:root {
+  /* Surfaces and text */
+  --color-bg: #ffffff;
+  --color-surface: #f4f6f8;
+  --color-text: #1b1f24;
+  --color-text-muted: #4b5560;
+  --color-border: #727c87; /* UI borders: >= 3:1 on bg and surface */
+  --color-border-subtle: #d0d7de; /* decorative only, never the sole boundary of a control */
+  --color-link: #0a4a9f;
+  --color-accent: #0a4a9f;
+  --color-accent-contrast: #ffffff;
+  --color-focus: #0a4a9f;
+
+  /* Banner (demo data) */
+  --color-banner-bg: #fff3c4;
+  --color-banner-text: #5c3d00;
+
+  /* Severity: text colour on tinted background; the word and icon always accompany it */
+  --severity-high-fg: #8a0c20;
+  --severity-high-bg: #ffe5e3;
+  --severity-medium-fg: #6b4200;
+  --severity-medium-bg: #ffefc2;
+  --severity-low-fg: #0a4a7a;
+  --severity-low-bg: #e1f0fc;
+  --severity-info-fg: #3f4852;
+  --severity-info-bg: #eceff2;
+
+  /* Score bands: good >= 80, needs attention 50-79, at risk < 50 */
+  --score-good-fg: #0b5a2b;
+  --score-good-bg: #d8f3e2;
+  --score-attention-fg: #6b4200;
+  --score-attention-bg: #ffefc2;
+  --score-risk-fg: #8a0c20;
+  --score-risk-bg: #ffe5e3;
+  --score-none-fg: #3f4852;
+  --score-none-bg: #eceff2;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 999px;
+
+  /* Font sizes (base is 16px; nothing smaller than --font-size-sm) */
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-score: 3rem;
+  --line-height: 1.5;
+  --font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Focus ring */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+}

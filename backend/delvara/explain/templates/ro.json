@@ -1,0 +1,233 @@
+{
+  "findings": {
+    "TELNET_OPEN": {
+      "title": "Un acces vechi de la distanță este deschis",
+      "summary": "Oricine din rețeaua ta poate intra pe acest dispozitiv și poate citi tot ce trimite, chiar și parolele. Legătura nu este criptată (ascunsă), iar dispozitivele noi nu au nevoie de ea.",
+      "steps": [
+        "Deschide pagina de setări a dispozitivului și oprește Telnet (accesul de la distanță).",
+        "Actualizează programul dispozitivului dacă nu găsești această opțiune.",
+        "Înlocuiește dispozitivul sau scoate-l din priză când nu îl folosești, dacă Telnet rămâne pornit."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "RDP_EXPOSED": {
+      "title": "Controlul de la distanță al unui calculator Windows este deschis",
+      "summary": "Remote Desktop din Windows este pornit, așa că oricine din rețeaua ta poate încerca să ghicească parola și să preia controlul acestui calculator. Atacatorii îl caută des, pentru că o singură parolă ghicită le dă acces la tot.",
+      "steps": [
+        "Oprește Remote Desktop din Setări Windows, la Sistem, dacă nu îl folosește nimeni.",
+        "Pune contului Windows o parolă lungă, pe care nu o mai folosești nicăieri.",
+        "Instalează toate actualizările Windows.",
+        "Folosește un VPN (o legătură privată și protejată) dacă trebuie să ajungi la acest calculator din afara casei."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "6.4", "title": "Require MFA for Remote Network Access"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "VNC_EXPOSED": {
+      "title": "Partajarea ecranului este deschisă",
+      "summary": "Acest dispozitiv le permite altora să îi vadă și să îi controleze ecranul prin rețea, cu VNC (un program de partajare a ecranului). Multe instalări VNC au o parolă slabă sau nu au deloc.",
+      "steps": [
+        "Oprește partajarea ecranului din setările dispozitivului dacă nu o folosești.",
+        "Pune o parolă lungă, pe care nu o mai folosești nicăieri, dacă trebuie să o lași pornită.",
+        "Actualizează programul de partajare a ecranului la ultima versiune."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "DB_EXPOSED": {
+      "title": "O bază de date este deschisă în rețea",
+      "summary": "O bază de date (un loc unde se păstrează date) de pe acest dispozitiv acceptă conexiuni de la orice dispozitiv din rețeaua ta. Dacă are o parolă slabă sau nu are deloc, cineva ar putea citi, schimba sau șterge toate datele.",
+      "steps": [
+        "Setează baza de date să accepte conexiuni doar de pe acest dispozitiv.",
+        "Activează o parolă pentru baza de date și alege una lungă.",
+        "Actualizează programul bazei de date."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.4", "title": "Implement and Manage a Firewall on Servers"},
+        {"framework": "CIS", "id": "3.3", "title": "Configure Data Access Control Lists"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "CAMERA_STREAM_EXPOSED": {
+      "title": "Imaginile camerei pot fi văzute prin rețea",
+      "summary": "Această cameră trimite imagini în direct prin rețea, iar oricine din rețeaua ta le-ar putea vedea. Multe camere vin fără parolă sau cu o parolă standard pentru aceste imagini.",
+      "steps": [
+        "Schimbă parola standard a camerei cu una lungă, pe care nu o mai folosești nicăieri.",
+        "Activează o parolă pentru imaginile în direct din aplicația sau din pagina de setări a camerei.",
+        "Actualizează firmware-ul (programul intern) al camerei.",
+        "Oprește imaginile în direct prin rețea dacă te uiți la cameră doar din aplicația ei."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"},
+        {"framework": "CIS", "id": "4.7", "title": "Manage Default Accounts on Enterprise Assets and Software"}
+      ]
+    },
+    "OUTDATED_SERVICE": {
+      "title": "Program vechi, cu probleme de securitate cunoscute",
+      "summary": "Acest dispozitiv folosește o versiune veche a unui program care are probleme de securitate cunoscute. Atacatorii au unelte gata făcute pentru aceste versiuni vechi.",
+      "steps": [
+        "Actualizează programul sau tot dispozitivul la ultima versiune.",
+        "Oprește programul dacă nu ai nevoie de el.",
+        "Înlocuiește dispozitivul dacă nu mai primește actualizări."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I5", "title": "Use of Insecure or Outdated Components"},
+        {"framework": "CIS", "id": "7.4", "title": "Perform Automated Application Patch Management"},
+        {"framework": "CIS", "id": "2.2", "title": "Ensure Authorized Software is Currently Supported"}
+      ]
+    },
+    "FTP_CLEARTEXT": {
+      "title": "Fișiere trimise fără criptare",
+      "summary": "Acest dispozitiv trimite fișiere prin FTP (o metodă veche de transfer), care trimite parolele și fișierele fără să le ascundă. Cineva din rețeaua ta ți-ar putea copia parola și fișierele.",
+      "steps": [
+        "Oprește FTP din setările dispozitivului dacă nu îl folosești.",
+        "Folosește SFTP (o metodă sigură de a trimite fișiere) dacă trebuie să muți fișiere.",
+        "Schimbă parola folosită pentru FTP, pentru că alții ar fi putut să o vadă."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I7", "title": "Insecure Data Transfer and Storage"}
+      ]
+    },
+    "HTTP_ADMIN_CLEARTEXT": {
+      "title": "Pagina de setări nu este criptată",
+      "summary": "Pagina de setări a acestui dispozitiv nu este criptată (ascunsă), așa că alții din rețeaua ta pot citi parola pe care o scrii acolo. Cine află parola poate controla dispozitivul.",
+      "steps": [
+        "Schimbă parola de administrator a dispozitivului cu una lungă, pe care nu o mai folosești nicăieri.",
+        "Pornește HTTPS (varianta sigură a paginii) din setări, dacă dispozitivul are această opțiune.",
+        "Actualizează firmware-ul (programul intern) al dispozitivului.",
+        "Deschide pagina de setări doar dintr-o rețea de acasă în care ai încredere."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"},
+        {"framework": "OWASP-IoT", "id": "I3", "title": "Insecure Ecosystem Interfaces"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"}
+      ]
+    },
+    "SMB_EXPOSED": {
+      "title": "Partajarea de fișiere Windows este deschisă",
+      "summary": "Acest dispozitiv partajează foldere în rețea prin SMB (partajarea de fișiere din Windows). Versiunile vechi sau parolele slabe au lăsat viruși să treacă prin el de la un calculator la toate celelalte.",
+      "steps": [
+        "Oprește partajarea de fișiere dacă nu ai nevoie de ea.",
+        "Partajează doar folderele de care ai nevoie și protejează-le cu o parolă.",
+        "Instalează ultimele actualizări pentru acest dispozitiv."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "3.3", "title": "Configure Data Access Control Lists"},
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"}
+      ]
+    },
+    "MQTT_EXPOSED": {
+      "title": "Mesajele casei inteligente sunt deschise",
+      "summary": "Acest dispozitiv folosește MQTT (un sistem de mesaje pentru casa inteligentă), la care se poate conecta oricine din rețeaua ta. Cineva ar putea citi mesajele sau ar putea trimite mesaje false, ca să pornească sau să oprească lucruri din casă.",
+      "steps": [
+        "Pune un nume și o parolă în setările de mesaje ale hubului.",
+        "Activează criptarea (ascunderea) acestor mesaje dacă hubul o permite.",
+        "Actualizează programul hubului."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"},
+        {"framework": "OWASP-IoT", "id": "I7", "title": "Insecure Data Transfer and Storage"},
+        {"framework": "CIS", "id": "3.10", "title": "Encrypt Sensitive Data in Transit"}
+      ]
+    },
+    "UPNP_EXPOSED": {
+      "title": "Deschiderea automată a rețelei este pornită",
+      "summary": "Acest dispozitiv folosește UPnP (o funcție prin care aplicațiile îți pot deschide singure rețeaua). Un program rău de pe un aparat al tău ar putea așa să îți deschidă rețeaua spre internet, fără să te întrebe.",
+      "steps": [
+        "Deschide pagina de setări a routerului și oprește UPnP (deschiderea automată).",
+        "Verifică apoi dacă jocurile și aplicațiile tale încă merg.",
+        "Setează manual doar deschiderile de care o aplicație chiar are nevoie."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"}
+      ]
+    },
+    "SNMP_EXPOSED": {
+      "title": "Starea dispozitivului poate fi citită de oricine",
+      "summary": "Acest dispozitiv își arată starea prin SNMP (o metodă de a citi și schimba setările dispozitivelor prin rețea). Parola standard este adesea chiar cuvântul public, așa că oricine din rețeaua ta îi poate citi detaliile și uneori le poate schimba.",
+      "steps": [
+        "Oprește partajarea stării din setările dispozitivului dacă nu o folosești.",
+        "Schimbă parola standard, numită adesea community, cu una lungă.",
+        "Actualizează firmware-ul (programul intern) al dispozitivului."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "CIS", "id": "4.7", "title": "Manage Default Accounts on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I9", "title": "Insecure Default Settings"}
+      ]
+    },
+    "PRINTER_RAW_EXPOSED": {
+      "title": "Imprimanta primește lucrări de la oricine",
+      "summary": "Această imprimantă tipărește pentru orice dispozitiv din rețeaua ta, fără parolă. Cineva ar putea să o folosească fără voie sau să îi schimbe setările.",
+      "steps": [
+        "Oprește tipărirea directă din pagina de setări a imprimantei dacă nu o folosești.",
+        "Pune o parolă pe pagina de setări a imprimantei.",
+        "Actualizează firmware-ul (programul intern) al imprimantei."
+      ],
+      "references": [
+        {"framework": "OWASP-IoT", "id": "I2", "title": "Insecure Network Services"},
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"}
+      ]
+    },
+    "UNKNOWN_DEVICE": {
+      "title": "Dispozitiv necunoscut în rețeaua ta",
+      "summary": "Un dispozitiv din rețeaua ta acceptă conexiuni, dar nu își arată producătorul sau numele. Asigură-te că știi ce este, pentru că cineva l-ar fi putut adăuga fără să te întrebe.",
+      "steps": [
+        "Uită-te la lista de dispozitive conectate din aplicația sau din pagina de setări a routerului.",
+        "Află ce este acest dispozitiv, de exemplu scoțând din priză aparatele tale, unul câte unul.",
+        "Scoate-l din rețea și schimbă parola de Wi-Fi dacă nu îl recunoști."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "1.1", "title": "Establish and Maintain Detailed Enterprise Asset Inventory"},
+        {"framework": "CIS", "id": "1.2", "title": "Address Unauthorized Assets"},
+        {"framework": "OWASP-IoT", "id": "I8", "title": "Lack of Device Management"}
+      ]
+    },
+    "SSH_OPEN": {
+      "title": "Accesul sigur de la distanță este pornit",
+      "summary": "Acest dispozitiv permite conectarea din rețea prin SSH (un program sigur de acces de la distanță). Legătura este criptată, deci de obicei nu e o problemă, dar o parolă slabă tot ar putea lăsa pe cineva să intre.",
+      "steps": [
+        "Oprește SSH dacă nu îl folosește nimeni.",
+        "Folosește o parolă lungă, pe care nu o mai folosești nicăieri, sau mai bine o cheie de acces.",
+        "Păstrează programele dispozitivului la zi."
+      ],
+      "references": [
+        {"framework": "CIS", "id": "4.8", "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software"},
+        {"framework": "OWASP-IoT", "id": "I1", "title": "Weak, Guessable, or Hardcoded Passwords"}
+      ]
+    }
+  },
+  "device_types": {
+    "router": "Router",
+    "camera": "Cameră",
+    "printer": "Imprimantă",
+    "nas": "Stocare în rețea",
+    "windows_pc": "Calculator Windows",
+    "laptop": "Laptop",
+    "phone": "Telefon",
+    "smart_tv": "Televizor inteligent",
+    "smart_hub": "Hub pentru casa inteligentă",
+    "iot_device": "Aparat inteligent",
+    "server": "Server",
+    "single_board": "Minicalculator",
+    "unknown": "Dispozitiv necunoscut"
+  },
+  "generic": {
+    "cannot_answer": "Scanarea nu poate răspunde la asta. Arată doar dispozitivele, porturile (ușile prin care se intră în dispozitiv din rețea) deschise și problemele găsite.",
+    "no_findings": "Nu a fost găsită nicio problemă."
+  }
+}

@@ -36,8 +36,8 @@ BANNED_TERMS: tuple[str, ...] = (
 _SENTENCE_END = re.compile(r"[.!?]+")
 # A word: letters (any alphabet, incl. Romanian diacritics), optionally joined by ' or -.
 _WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*|\d+(?:[.,]\d+)*")
-# A banned term at a word start, plus any suffix ("ports", "portul", "protocolul").
-_TERM = re.compile(r"\b(" + "|".join(BANNED_TERMS) + r")[^\W_]*", re.IGNORECASE)
+# A banned term at a word start, plus any suffix ("ports", "portul", "firmware-ul").
+_TERM = re.compile(r"\b(" + "|".join(BANNED_TERMS) + r")[^\W_]*(?:-[^\W\d_]+)?", re.IGNORECASE)
 # The gloss: optional spaces, then "(" ... ")" containing at least one letter.
 _GLOSS = re.compile(r"\s*\([^()]*[^\W\d_][^()]*\)")
 
@@ -63,3 +63,19 @@ def jargon_violations(text: str) -> list[str]:
         if not _GLOSS.match(text, match.end()):
             bad.append(match.group(0))
     return bad
+
+
+LONG_WORD_LETTERS = 6
+
+
+def lix(text: str) -> float:
+    """LIX readability score: words per sentence + percentage of words longer than 6 letters.
+
+    Unlike Flesch-Kincaid it needs no syllable counting, so it works the same for Romanian
+    and English (rough bands: < 30 very easy, 30-40 easy, 40-50 average, > 50 hard).
+    """
+    text_words = [w for w in words(text) if not w[0].isdigit()]
+    if not text_words:
+        return 0.0
+    long_words = sum(1 for w in text_words if len(w.replace("-", "")) > LONG_WORD_LETTERS)
+    return len(text_words) / max(1, len(sentences(text))) + 100 * long_words / len(text_words)

@@ -231,6 +231,18 @@
     "label_named": "{type} ({name})",
     "label_numbered": "{type} {vendor} #{n}",
     "label_numbered_no_vendor": "{type} #{n}",
+    "qa_most_dangerous": "{device} are cel mai mare risc, cu {points} puncte de risc. Repară mai întâi: {title}. {step}",
+    "qa_nothing_to_fix": "Scanarea nu a găsit nicio problemă, deci nu ai nimic de reparat.",
+    "qa_score": "Scorul rețelei tale este {score} din 100. Probleme găsite: {count}.",
+    "qa_port_finding": "{device} are portul (o ușă numerotată prin care se intră în dispozitiv) {port} deschis, iar asta este o problemă: {title}. {summary} Primul pas: {step}",
+    "qa_port_ok": "{device} are portul (o ușă numerotată prin care se intră în dispozitiv) {port} deschis, iar scanarea nu a găsit nicio problemă la el.",
+    "qa_port_closed": "Scanarea nu a găsit portul (o ușă numerotată prin care se intră în dispozitiv) {port} deschis pe {where}.",
+    "qa_anywhere": "niciun dispozitiv",
+    "qa_code_found": "Scanarea a găsit această problemă pe {devices}: {title}. {summary}",
+    "qa_code_absent": "Scanarea nu a găsit această problemă în rețeaua ta: {title}.",
+    "qa_device_findings": "Probleme găsite pe {device}: {titles}. Primul pas: {step}",
+    "qa_device_clean": "Scanarea nu a găsit nicio problemă pe {device}.",
+    "qa_device_absent": "Scanarea nu a găsit acest tip de dispozitiv în rețeaua ta: {type}.",
     "no_findings": "Nu a fost găsită nicio problemă."
   }
 }

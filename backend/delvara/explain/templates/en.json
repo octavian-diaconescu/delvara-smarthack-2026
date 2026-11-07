@@ -231,6 +231,18 @@
     "label_named": "{type} ({name})",
     "label_numbered": "{type} {vendor} #{n}",
     "label_numbered_no_vendor": "{type} #{n}",
+    "qa_most_dangerous": "{device} is the most at risk, with {points} risk points. Fix this first: {title}. {step}",
+    "qa_nothing_to_fix": "The scan found no problems, so there is nothing to fix.",
+    "qa_score": "Your network score is {score} out of 100. Problems found: {count}.",
+    "qa_port_finding": "{device} has port (a numbered door into a device) {port} open, and this is a problem: {title}. {summary} First step: {step}",
+    "qa_port_ok": "{device} has port (a numbered door into a device) {port} open, and the scan found no problem on it.",
+    "qa_port_closed": "The scan did not find port (a numbered door into a device) {port} open on {where}.",
+    "qa_anywhere": "any device",
+    "qa_code_found": "The scan found this problem on {devices}: {title}. {summary}",
+    "qa_code_absent": "The scan did not find this problem on your network: {title}.",
+    "qa_device_findings": "Problems found on {device}: {titles}. First step: {step}",
+    "qa_device_clean": "The scan found no problems on {device}.",
+    "qa_device_absent": "The scan did not find this kind of device on your network: {type}.",
     "no_findings": "No problems were found."
   }
 }

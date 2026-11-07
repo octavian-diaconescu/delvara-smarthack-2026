@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Login</title>
+</head>
+<body>
+  <!-- Lab target (Delvara, SmartHack 2026). A fake page: the form goes nowhere and
+       there is no account behind it. It only exists so nmap's http-title script sees
+       "Admin Login" over plain HTTP (HTTP_ADMIN_CLEARTEXT). -->
+  <h1>Admin Login</h1>
+  <p>Demo device - lab target only.</p>
+  <form onsubmit="return false">
+    <label>User <input name="user" disabled></label>
+    <label>Password <input name="password" type="password" disabled></label>
+    <button type="submit" disabled>Log in</button>
+  </form>
+</body>
+</html>

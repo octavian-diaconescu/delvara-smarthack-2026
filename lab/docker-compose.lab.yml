@@ -1,4 +1,73 @@
-# Lab targets (owner: explain/lab track). Contract ships an empty placeholder so the
-# `include:` in docker-compose.yml resolves. Every lab service must carry
-# `profiles: ["lab"]` so a plain `docker compose up` never starts it.
-services: {}
+# Lab targets for the team hotspot (setup A: phone hotspot, 2 Macs, Docker Desktop).
+#
+# Run these on the *target* Mac (not the scanner Mac):
+#   docker compose --profile lab up -d      # start
+#   docker compose --profile lab down       # stop - always, before you leave the table
+#
+# Every service carries `profiles: ["lab"]`, so a plain `docker compose up` never starts
+# one. Ports are published on the Mac's own network address so the scanner Mac on the
+# same hotspot can see them. Golden rule (plan 02 §3): fake banners only - no real shell,
+# no real data, no real password behind any of these services. Scan only the team hotspot.
+#
+# Expected findings when the scanner Mac runs `nmap -sV` against the target Mac:
+#   6379 redis       -> DB_EXPOSED
+#   1883 mqtt        -> MQTT_EXPOSED
+#   8080 http        -> HTTP_ADMIN_CLEARTEXT   (page title "Admin Login")
+#   2323 telnet      -> TELNET_OPEN            (fake listener, never a shell)
+#   2121 ftp         -> FTP_CLEARTEXT + OUTDATED_SERVICE (fake "vsFTPd 2.3.4" banner)
+#   5900 vnc         -> VNC_EXPOSED            (fake listener, only the version greeting)
+
+services:
+  lab-redis:
+    image: redis:7
+    profiles: ["lab"]
+    # No persistence: nothing is ever written to disk, the database stays empty.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    read_only: true
+    tmpfs: ["/data"]
+    ports: ["6379:6379"]
+    restart: "no"
+
+  lab-mqtt:
+    # 1.6 still accepts anonymous clients on all interfaces with its default config.
+    image: eclipse-mosquitto:1.6
+    profiles: ["lab"]
+    ports: ["1883:1883"]
+    restart: "no"
+
+  lab-admin-page:
+    image: nginx:alpine
+    profiles: ["lab"]
+    volumes:
+      - ./nginx/index.html:/usr/share/nginx/html/index.html:ro
+    ports: ["8080:80"]
+    restart: "no"
+
+  # Telnet has its own container so the "after" scan can stop it alone (plan 02 L5).
+  lab-fake-telnet:
+    image: python:3.12-alpine
+    profiles: ["lab"]
+    user: "65534:65534"          # nobody - non-root
+    command: ["python", "-u", "/app/fakebanner.py"]
+    environment:
+      FAKEBANNER_LISTENERS: telnet
+    volumes:
+      - ./fakebanner/fakebanner.py:/app/fakebanner.py:ro
+    read_only: true
+    ports: ["2323:2323"]
+    restart: "no"
+
+  lab-fakebanner:
+    image: python:3.12-alpine
+    profiles: ["lab"]
+    user: "65534:65534"          # nobody - non-root
+    command: ["python", "-u", "/app/fakebanner.py"]
+    environment:
+      FAKEBANNER_LISTENERS: ftp,vnc
+    volumes:
+      - ./fakebanner/fakebanner.py:/app/fakebanner.py:ro
+    read_only: true
+    ports:
+      - "2121:2121"              # fake FTP (vsFTPd 2.3.4 banner)
+      - "5900:5900"              # fake VNC
+    restart: "no"

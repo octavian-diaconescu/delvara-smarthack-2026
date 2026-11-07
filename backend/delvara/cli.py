@@ -1,8 +1,8 @@
 """``delvara`` console entry point (owner: engine; contract ships the skeleton).
 
-    uv run delvara analyze <folder> --out <dir>   # FR-15: findings.csv + scores.csv
-    uv run delvara net                            # FR-01: interface, subnet, gateway
-    uv run delvara scan --confirm                 # FR-02/FR-04: host-only live scan
+uv run delvara analyze <folder> --out <dir>   # FR-15: findings.csv + scores.csv
+uv run delvara net                            # FR-01: interface, subnet, gateway
+uv run delvara scan --confirm                 # FR-02/FR-04: host-only live scan
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from typing import Annotated
 import typer
 
 from delvara.engine.folder import analyze_folder
+from delvara.models import AnalysisResult
 from delvara.scanner.guard import check_scope
 from delvara.scanner.netdetect import detect_network
 from delvara.scanner.nmap_runner import DEFAULT_RATE, run_live_scan
@@ -37,12 +38,30 @@ def _default_inbox() -> Path:
 
 @app.command()
 def analyze(
-    folder: Annotated[Path, typer.Argument(help="Folder of nmap XML files.")],
+    folder: Annotated[
+        Path, typer.Argument(exists=True, file_okay=False, help="Folder of nmap XML files.")
+    ],
     out: Annotated[Path, typer.Option(help="Where findings.csv and scores.csv go.")] = Path("out"),
+    as_json: Annotated[
+        bool, typer.Option("--json", help="Also write one <file>.json result per scan.")
+    ] = False,
 ) -> None:
     """Analyse every XML file in FOLDER and write findings.csv and scores.csv (FR-15)."""
     results = analyze_folder(folder, out)
+    if as_json:
+        for result in results:
+            path = out / f"{Path(result.file).stem}.json"
+            path.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    _print_summary(results)
     typer.echo(f"{len(results)} files analysed -> {out}/findings.csv, {out}/scores.csv")
+
+
+def _print_summary(results: list[AnalysisResult]) -> None:
+    width = max((len(result.file) for result in results), default=4)
+    typer.echo(f"{'file':<{width}}  {'score':>5}  {'findings':>8}  {'devices':>7}")
+    for r in results:
+        score = r.score if r.ok else "ERROR"
+        typer.echo(f"{r.file:<{width}}  {score:>5}  {len(r.findings):>8}  {len(r.devices):>7}")
 
 
 @app.command()

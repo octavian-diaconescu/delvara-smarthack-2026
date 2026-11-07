@@ -1,6 +1,6 @@
 # Local exclusions
-public_validation_set/
-*.pdf
+#public_validation_set/
+#*.pdf
 *.pptx
-*.zip
+#*.zip
 .DS_Store

@@ -490,3 +490,108 @@ body:has(dialog.drawer[open]) {
 .answer h3 {
   margin-top: 0;
 }
+
+/* History: trend chart, compare, danger zone, modal */
+.trend-chart {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+}
+.trend-axis {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+.trend-line {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.trend-dot {
+  fill: var(--color-accent);
+}
+.trend-x {
+  stroke: var(--severity-high-fg);
+  stroke-width: 3;
+}
+.trend-label {
+  fill: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+.field select {
+  max-width: 100%;
+  font-weight: 400;
+}
+.alert-banner {
+  border: 2px solid var(--severity-medium-fg);
+  background: var(--severity-medium-bg);
+  color: var(--severity-medium-fg);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.alert-banner h3 {
+  margin-top: 0;
+}
+.plain-list {
+  list-style: none;
+  padding: 0;
+}
+.plain-list li {
+  margin: var(--space-2) 0;
+}
+.chip-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+}
+.danger-zone {
+  margin-top: var(--space-6);
+  border-top: 2px solid var(--severity-high-fg);
+}
+.button-danger {
+  background: var(--severity-high-fg);
+  color: var(--color-accent-contrast);
+  border: 2px solid var(--severity-high-fg);
+}
+dialog.modal {
+  max-width: min(32rem, calc(100vw - 2rem));
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--space-4) var(--space-5);
+}
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+dialog.modal h2 {
+  margin-top: 0;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.trend-details {
+  margin-block: var(--space-2) var(--space-4);
+}
+.trend-details summary {
+  cursor: pointer;
+  color: var(--color-link);
+  text-decoration: underline;
+}

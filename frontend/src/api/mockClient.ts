@@ -148,7 +148,7 @@ function inAllowedNet(target: string): boolean {
 }
 
 /** Fresh, independent in-memory client (tests create one per case). */
-export function createMockClient(): ApiClient & { __reset: () => void } {
+export function createMockClient(): ApiClient & { __reset: () => void; __inject: (r: AnalysisResult) => number } {
   const now = () => new Date().toISOString()
   const initial = (): ScanRecord[] =>
     loadMockResults().map((result, i) => ({
@@ -171,10 +171,21 @@ export function createMockClient(): ApiClient & { __reset: () => void } {
 
   const sortedFindings = (r: ScanRecord) => [...r.result.findings].sort(byRisk)
 
-  const client: ApiClient & { __reset: () => void } = {
+  const client: ApiClient & { __reset: () => void; __inject: (r: AnalysisResult) => number } = {
     __reset() {
       records = initial()
       nextId = records.length + 1
+    },
+    __inject(result) {
+      const record: ScanRecord = {
+        id: nextId++,
+        file: result.file,
+        imported_at: result.scan_started ?? now(),
+        label: null,
+        result: structuredClone(result),
+      }
+      records = [...records, record]
+      return record.id
     },
     isMock: true,
     supportsReport: false,
@@ -274,10 +285,29 @@ export function createMockClient(): ApiClient & { __reset: () => void } {
     },
     // A data:/blob: URL would be an injection vector; the button is disabled via supportsReport.
     reportUrl: () => 'about:blank',
-    async ask(id, _question, lang) {
+    async ask(id, question, lang) {
       find(id)
+      if (/first|primul|prima/i.test(question)) {
+        const { first_fix: fix } = await client.priority(id, lang)
+        if (fix) {
+          const title = placeholderExplanation(fix.code, lang).title
+          const answer: Answer = {
+            text:
+              lang === 'ro'
+                ? `Repară mai întâi dispozitivul ${fix.ip}: „${title}”.`
+                : `Fix ${fix.ip} first: "${title}".`,
+            grounded: true,
+            source: 'rules',
+            evidence: [`${fix.ip} ${fix.code}`],
+          }
+          return answer
+        }
+      }
       const answer: Answer = {
-        text: lang === 'ro' ? 'Scanarea nu poate răspunde la aceasta.' : 'The scan cannot answer this.',
+        text:
+          lang === 'ro'
+            ? 'Pot răspunde doar la întrebări despre ce a găsit această scanare, de exemplu ce dispozitiv să repari primul.'
+            : 'I can only answer questions about what this scan found, for example which device to fix first.',
         grounded: false,
         source: 'rules',
         evidence: [],
@@ -324,4 +354,9 @@ export const mockClient = createMockClient()
 /** Test helper: restore the shared mock client to its initial 8 scans. */
 export function __resetMocks(): void {
   mockClient.__reset()
+}
+
+/** Test helper: add a custom AnalysisResult as a new scan and return its id. */
+export function __injectMockScan(result: AnalysisResult): number {
+  return mockClient.__inject(result)
 }

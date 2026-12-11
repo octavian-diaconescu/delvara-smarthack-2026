@@ -2,8 +2,11 @@ import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { useApi } from '../api/useApi'
+import { AskBox } from '../components/AskBox'
 import { ScoreBadge } from '../components/Badges'
+import { FindingsSection } from '../components/FindingsSection'
 import { Page } from '../components/Page'
+import { ReportButton } from '../components/ReportButton'
 import { formatDate } from '../components/ScanTable'
 import { ErrorView, Loaded } from '../components/StateViews'
 import { pickByLang, useLang, useT, type DictKey } from '../i18n'
@@ -29,7 +32,8 @@ function Detail({ record }: { record: ScanRecord }) {
             <span className="score-big">{result.score ?? t('common.dash')}</span>
             <ScoreBadge score={result.score} />
           </p>
-          {/* Extension points (P6-P7): findings list + drawer, Q&A and the report button. */}
+          <ReportButton scanId={record.id} />
+          <FindingsSection scanId={record.id} />
           <h2>{t('scanDetail.devicesTitle')}</h2>
           {result.devices.length === 0 ? (
             <p>{t('scanDetail.noDevices')}</p>
@@ -62,6 +66,7 @@ function Detail({ record }: { record: ScanRecord }) {
               </table>
             </div>
           )}
+          <AskBox scanId={record.id} />
         </>
       )}
     </>
@@ -80,7 +85,7 @@ export function ScanDetailPage() {
       <p>
         <Link to="/scans">{t('scanDetail.back')}</Link>
       </p>
-      {valid ? <Loaded state={state}>{(record) => <Detail record={record} />}</Loaded> : <ErrorView error={null} />}
+      {valid ? <Loaded state={state}>{(record) => <Detail key={record.id} record={record} />}</Loaded> : <ErrorView error={null} />}
     </Page>
   )
 }

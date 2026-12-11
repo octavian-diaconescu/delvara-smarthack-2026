@@ -19,6 +19,7 @@ import { Page } from '../components/Page'
 import { formatDate } from '../components/ScanTable'
 import { EmptyState, Loaded } from '../components/StateViews'
 import { useLang, useT, type DictKey } from '../i18n'
+import { deviceAnchor, findingKey } from '../lib/findingKey'
 
 interface DashboardData {
   /** Newest scan overall; shown in the notice when it failed. */
@@ -57,7 +58,17 @@ function topFinding(findings: Finding[]): Finding | null {
   )
 }
 
-function MostDangerous({ risk, device, why }: { risk: DeviceRisk | null; device: Device | null; why: string | null }) {
+function MostDangerous({
+  risk,
+  device,
+  why,
+  scanId,
+}: {
+  risk: DeviceRisk | null
+  device: Device | null
+  why: string | null
+  scanId: number
+}) {
   const t = useT()
   if (!risk) {
     return (
@@ -85,6 +96,9 @@ function MostDangerous({ risk, device, why }: { risk: DeviceRisk | null; device:
         {t('dashboard.risk', { points: risk.risk_points })} {top && <SeverityBadge severity={top.severity} />}
       </p>
       {why && <p className="dash-why">{t('dashboard.why', { title: why })}</p>}
+      <p>
+        <Link to={`/scans/${scanId}#${deviceAnchor(risk.ip)}`}>{t('dashboard.deviceProblems')}</Link>
+      </p>
     </section>
   )
 }
@@ -116,7 +130,7 @@ function DoThisFirst({ priority, scanId }: { priority: Priority; scanId: number 
             {open ? t('dashboard.hideSteps') : t('dashboard.showSteps')}
           </button>
         )}
-        <Link to={`/scans/${scanId}`}>{t('dashboard.openScan')}</Link>
+        <Link to={`/scans/${scanId}?finding=${encodeURIComponent(findingKey(fix))}`}>{t('dashboard.seeDetails')}</Link>
       </div>
       <div id="dash-steps" hidden={!open}>
         <p>{explanation.summary}</p>
@@ -260,6 +274,7 @@ function Dashboard({ data }: { data: DashboardData }) {
           risk={risk}
           device={risk ? (result.devices.find((d) => d.ip === risk.ip) ?? null) : null}
           why={why}
+          scanId={scan.id}
         />
         <DoThisFirst priority={priority} scanId={scan.id} />
       </div>

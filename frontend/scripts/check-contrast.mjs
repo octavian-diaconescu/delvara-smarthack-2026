@@ -18,6 +18,10 @@ const pairs = [
   ['color-link', 'color-bg', TEXT],
   ['color-link', 'color-surface', TEXT],
   ['color-accent-contrast', 'color-accent', TEXT],
+  ['color-accent', 'color-bg', TEXT], // outlined buttons, example-question chips
+  ['color-accent', 'color-surface', TEXT],
+  ['severity-high-fg', 'color-bg', TEXT], // inline form error text
+  ['score-good-fg', 'color-bg', TEXT], // "No problems found" empty state
   ['color-banner-text', 'color-banner-bg', TEXT],
   ['color-border', 'color-bg', UI],
   ['color-border', 'color-surface', UI],

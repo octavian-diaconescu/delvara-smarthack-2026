@@ -23,6 +23,8 @@ const pairs = [
   ['severity-high-fg', 'color-bg', TEXT], // inline form error text
   ['score-good-fg', 'color-bg', TEXT], // "No problems found" empty state
   ['color-banner-text', 'color-banner-bg', TEXT],
+  ['color-accent-contrast', 'severity-high-fg', TEXT], // danger button
+  ['severity-medium-fg', 'severity-medium-bg', TEXT], // changes-to-check banner
   ['color-border', 'color-bg', UI],
   ['color-border', 'color-surface', UI],
   ['color-focus', 'color-bg', UI],

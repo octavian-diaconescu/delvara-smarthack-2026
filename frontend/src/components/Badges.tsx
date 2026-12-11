@@ -6,12 +6,13 @@ import { useT, type DictKey } from '../i18n'
 
 const SEVERITY_ICON: Record<Severity, string> = { high: '▲', medium: '◆', low: '●', info: 'ℹ' }
 
-export function SeverityBadge({ severity }: { severity: Severity }) {
+export function SeverityBadge({ severity, count }: { severity: Severity; count?: number }) {
   const t = useT()
   return (
     <span className={`badge badge-${severity}`}>
       <span aria-hidden="true">{SEVERITY_ICON[severity]}</span>
       <span>{t(`severity.${severity}` as DictKey)}</span>
+      {count !== undefined && <span>×{count}</span>}
     </span>
   )
 }

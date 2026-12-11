@@ -55,7 +55,7 @@ export function EmptyState({
 
 /** Renders loading / error, or `children(data)` once loaded. Empty handling stays with the caller. */
 export function Loaded<T>({ state, children }: { state: ApiState<T>; children: (data: T) => React.ReactNode }) {
-  if (state.loading) return <Loading />
+  if (state.loading && state.data === null) return <Loading />
   if (state.error !== null || state.data === null) return <ErrorView error={state.error} onRetry={state.reload} />
   return <>{children(state.data)}</>
 }

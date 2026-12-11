@@ -40,7 +40,7 @@ describe('mock client', () => {
     expect((await client.scopeCheck('192.168.1.30')).allowed).toBe(true)
     const refused = await client.scopeCheck('8.8.8.8')
     expect(refused.allowed).toBe(false)
-    expect(refused.network).toBeNull()
+    expect(refused.network?.cidr).toBe('192.168.1.0/24')
   })
 
   it('deleteHistory clears everything', async () => {

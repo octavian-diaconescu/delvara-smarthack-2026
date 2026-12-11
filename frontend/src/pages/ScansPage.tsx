@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useApi } from '../api/useApi'
 import { Page } from '../components/Page'
+import { InboxImport } from '../components/InboxImport'
 import { ScanTable } from '../components/ScanTable'
 import { EmptyState, ErrorView, Loaded } from '../components/StateViews'
 import { useT } from '../i18n'
@@ -15,6 +16,7 @@ function UploadForm() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
   const [missingFile, setMissingFile] = useState(false)
+  const [status, setStatus] = useState('')
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -25,11 +27,13 @@ function UploadForm() {
     setMissingFile(false)
     setBusy(true)
     setError(null)
+    setStatus(t('scans.statusUploading', { file: file.name }))
     try {
       const record = await api.uploadScan(file, label.trim() || undefined)
       navigate(`/scans/${record.id}`)
     } catch (err) {
       setError(err)
+      setStatus(t('scans.statusFailed'))
       setBusy(false)
     }
   }
@@ -62,6 +66,9 @@ function UploadForm() {
           {busy ? t('scans.uploading') : t('scans.submit')}
         </button>
       </form>
+      <p aria-live="polite" className="status-line muted">
+        {status}
+      </p>
       {error !== null && <ErrorView error={error} />}
     </section>
   )
@@ -73,7 +80,7 @@ export function ScansPage() {
   return (
     <Page title={t('title.scans')}>
       <UploadForm />
-      {/* Extension point (P6+): "Import from inbox" section goes here. */}
+      <InboxImport />
       <h2>{t('scans.listTitle')}</h2>
       <Loaded state={state}>
         {(scans) => (scans.length === 0 ? <EmptyState body={t('scans.empty')} /> : <ScanTable scans={scans} />)}

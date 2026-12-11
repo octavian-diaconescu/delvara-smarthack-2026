@@ -1,15 +1,16 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api } from '../api'
+import { api, ApiError } from '../api'
 import { useApi } from '../api/useApi'
 import { AskBox } from '../components/AskBox'
 import { ScoreBadge } from '../components/Badges'
 import { FindingsSection } from '../components/FindingsSection'
 import { Page } from '../components/Page'
+import { ScanErrorView } from '../components/ScanErrorView'
 import { ReportButton } from '../components/ReportButton'
 import { formatDate } from '../components/ScanTable'
-import { ErrorView, Loaded } from '../components/StateViews'
-import { pickByLang, useLang, useT, type DictKey } from '../i18n'
+import { Loaded } from '../components/StateViews'
+import { useLang, useT, type DictKey } from '../i18n'
 import type { ScanRecord } from '../api/types'
 
 function Detail({ record }: { record: ScanRecord }) {
@@ -21,10 +22,7 @@ function Detail({ record }: { record: ScanRecord }) {
       <p className="muted">{t('scanDetail.file', { file: record.file })}</p>
       <p className="muted">{t('scanDetail.imported', { date: formatDate(lang, record.imported_at) })}</p>
       {!result.ok ? (
-        <div role="alert" className="error-box">
-          <strong>{t('scanDetail.failedTitle')}</strong>
-          <p>{pickByLang(lang, 'error', record) || result.error || t('common.errorUnknown')}</p>
-        </div>
+        <ScanErrorView record={record} />
       ) : (
         <>
           <p>
@@ -73,19 +71,36 @@ function Detail({ record }: { record: ScanRecord }) {
   )
 }
 
+function NotFoundScan() {
+  const t = useT()
+  return (
+    <div className="card">
+      <h2>{t('scanNotFound.title')}</h2>
+      <p>{t('scanNotFound.body')}</p>
+      <div className="action-row">
+        <Link className="button button-primary" to="/scans">
+          {t('scanNotFound.toScans')}
+        </Link>
+        <Link to="/">{t('scanNotFound.toDashboard')}</Link>
+      </div>
+    </div>
+  )
+}
+
 export function ScanDetailPage() {
   const t = useT()
   const { id } = useParams()
   const scanId = Number(id)
-  const valid = Number.isInteger(scanId) && scanId > 0
+  const valid = /^\d+$/.test(id ?? '') && Number.isSafeInteger(scanId) && scanId > 0
   const load = useCallback(() => (valid ? api.getScan(scanId) : Promise.reject(new Error('bad id'))), [valid, scanId])
   const state = useApi(load)
+  const notFound = !valid || (state.error instanceof ApiError && state.error.status === 404)
   return (
     <Page title={t('title.scanDetail', { id: id ?? '' })}>
       <p>
         <Link to="/scans">{t('scanDetail.back')}</Link>
       </p>
-      {valid ? <Loaded state={state}>{(record) => <Detail key={record.id} record={record} />}</Loaded> : <ErrorView error={null} />}
+      {notFound ? <NotFoundScan /> : <Loaded state={state}>{(record) => <Detail key={record.id} record={record} />}</Loaded>}
     </Page>
   )
 }

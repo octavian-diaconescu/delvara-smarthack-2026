@@ -22,6 +22,8 @@ const pairs = [
   ['color-accent', 'color-surface', TEXT],
   ['severity-high-fg', 'color-bg', TEXT], // inline form error text
   ['score-good-fg', 'color-bg', TEXT], // "No problems found" empty state
+  ['error-fg', 'error-bg', TEXT], // error panel text and icon
+  ['error-fg', 'color-surface', TEXT],
   ['color-banner-text', 'color-banner-bg', TEXT],
   ['color-accent-contrast', 'severity-high-fg', TEXT], // danger button
   ['severity-medium-fg', 'severity-medium-bg', TEXT], // changes-to-check banner

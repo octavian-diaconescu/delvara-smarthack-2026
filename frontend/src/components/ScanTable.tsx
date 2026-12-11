@@ -42,7 +42,9 @@ export function ScanTable({ scans }: { scans: ScanSummary[] }) {
               </td>
               <td>{s.device_count}</td>
               <td>{s.finding_count}</td>
-              <td>{s.ok ? t('status.ok') : t('status.failed')}</td>
+              <td>
+                <span aria-hidden="true">{s.ok ? '✓' : '✕'}</span> {s.ok ? t('status.ok') : t('status.failed')}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -42,12 +42,14 @@ export const ro: Dict = {
   'dashboard.band.risk':
     'Mai multe dispozitive pot fi accesate în modurile folosite de atacatori. Rezolvă mai întâi pașii de mai jos.',
   'dashboard.band.none': 'Această scanare nu are scor.',
-  'dashboard.meta': '{file} · {date} · {devices} dispozitive · {problems} probleme găsite',
+  'dashboard.meta':
+    '{file} · {date} · {devices, plural, one {# dispozitiv} few {# dispozitive} other {# de dispozitive}} · {problems, plural, one {# problemă găsită} few {# probleme găsite} other {# de probleme găsite}}',
   'dashboard.scoreOutOf': '/ 100',
   'dashboard.dangerTitle': 'Cel mai periculos dispozitiv',
   'dashboard.dangerNoneTitle': 'Nu au fost găsite dispozitive riscante',
   'dashboard.dangerNoneBody': 'Niciun dispozitiv din această scanare nu are o problemă care trebuie rezolvată.',
-  'dashboard.risk': 'Risc: {points} puncte',
+  'dashboard.risk':
+    'Risc: {points, plural, one {# punct} few {# puncte} other {# de puncte}}',
   'dashboard.why': 'De ce: {title}',
   'dashboard.fixTitle': 'Fă asta mai întâi',
   'dashboard.fixOn': 'pe {ip}',
@@ -65,7 +67,8 @@ export const ro: Dict = {
 
   'findings.title': 'Probleme găsite',
   'findings.none': 'Nu s-a găsit nicio problemă în această scanare.',
-  'findings.points': '{points} puncte',
+  'findings.points':
+    '{points, plural, one {# punct} few {# puncte} other {# de puncte}}',
   'drawer.close': 'Închide',
   'drawer.steps': 'Ce trebuie făcut',
   'drawer.evidence': 'Ce a văzut scanarea',
@@ -77,7 +80,8 @@ export const ro: Dict = {
   'report.unavailable': 'Raportul necesită serverul Delvara (nu este disponibil cu date demo).',
   'ask.title': 'Întreabă despre această scanare',
   'ask.label': 'Întrebarea ta',
-  'ask.remaining': 'Mai ai {n} caractere',
+  'ask.remaining':
+    'Mai ai {n, plural, one {# caracter} few {# caractere} other {# de caractere}}',
   'ask.empty': 'Scrie mai întâi o întrebare.',
   'ask.examples': 'Exemple de întrebări',
   'ask.example1': 'Ce dispozitiv ar trebui să repar primul?',
@@ -147,15 +151,23 @@ export const ro: Dict = {
   'history.alertNewDevice': 'Dispozitiv nou',
   'history.alertNewPort': 'Port deschis nou',
   'history.scoreLine': 'Scor {before} → {after}',
+  'history.scoreLineSpoken': 'Scorul a trecut de la {before} la {after}',
+  'history.trendThen': ', apoi ',
   'history.scoreUp': 'Îmbunătățit cu {n}',
   'history.scoreDown': 'S-a înrăutățit cu {n}',
   'history.scoreSame': 'Nicio schimbare',
-  'history.chipFixed': '{n} probleme rezolvate',
-  'history.chipNew': '{n} probleme noi',
-  'history.chipNewDevices': '{n} dispozitive noi',
-  'history.chipGone': '{n} dispozitive dispărute',
-  'history.chipOpened': '{n} porturi deschise',
-  'history.chipClosed': '{n} porturi închise',
+  'history.chipFixed':
+    '{n, plural, one {# problemă rezolvată} few {# probleme rezolvate} other {# de probleme rezolvate}}',
+  'history.chipNew':
+    '{n, plural, one {# problemă nouă} few {# probleme noi} other {# de probleme noi}}',
+  'history.chipNewDevices':
+    '{n, plural, one {# dispozitiv nou} few {# dispozitive noi} other {# de dispozitive noi}}',
+  'history.chipGone':
+    '{n, plural, one {# dispozitiv dispărut} few {# dispozitive dispărute} other {# de dispozitive dispărute}}',
+  'history.chipOpened':
+    '{n, plural, one {# port deschis} few {# porturi deschise} other {# de porturi deschise}}',
+  'history.chipClosed':
+    '{n, plural, one {# port închis} few {# porturi închise} other {# de porturi închise}}',
   'history.noChanges': 'Nu există diferențe între aceste două scanări.',
   'history.fixedTitle': 'Probleme rezolvate',
   'history.newTitle': 'Probleme noi',
@@ -173,7 +185,8 @@ export const ro: Dict = {
   'history.deleteCancel': 'Anulează',
   'history.deleteConfirm': 'Șterge tot',
   'history.deleting': 'Se șterge…',
-  'history.deleted': 'Istoric șters: {deleted} scanări și {inbox} fișiere din inbox eliminate.',
+  'history.deleted':
+    'Istoric șters. Au fost eliminate {deleted, plural, one {# scanare} few {# scanări} other {# de scanări}} și {inbox, plural, one {# fișier din inbox} few {# fișiere din inbox} other {# de fișiere din inbox}}.',
 
   'settings.languageTitle': 'Limbă',
   'settings.languageHelp': 'Alege limba interfeței. Alegerea ta este reținută pe acest dispozitiv.',

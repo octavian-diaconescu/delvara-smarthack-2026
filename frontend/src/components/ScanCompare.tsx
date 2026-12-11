@@ -193,7 +193,13 @@ function DiffView({ diff }: { diff: ScanDiff }) {
       )}
       <div className="card">
         <p>
-          <span className="score-big">{t('history.scoreLine', { before: sp ?? dash, after: sc ?? dash })}</span>
+          {/* Arrows are visual only; screen readers get "Score went from 60 to 100". */}
+          <span className="score-big" aria-hidden="true">
+            {t('history.scoreLine', { before: sp ?? dash, after: sc ?? dash })}
+          </span>
+          <span className="visually-hidden">
+            {t('history.scoreLineSpoken', { before: sp ?? dash, after: sc ?? dash })}
+          </span>
           <ScoreBadge score={sp} /> <span aria-hidden="true">→</span> <ScoreBadge score={sc} />
         </p>
         {delta !== null && (

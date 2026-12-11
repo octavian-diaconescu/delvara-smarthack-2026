@@ -652,3 +652,29 @@ dialog.modal h2 {
 .scope-allowed {
   color: var(--score-good-fg);
 }
+
+/* ---- Reflow at 320 px / 400 % zoom (WCAG 1.4.10), found in the P9 pass ---- */
+/* Selects size to their longest option; let them shrink with the field instead. */
+.field {
+  min-width: 0;
+}
+.compare-controls .field {
+  flex: 1 1 14rem;
+  max-width: 100%;
+}
+.field select,
+.field input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+/* Drawer header: title and tools (RO/EN, Close) wrap instead of overflowing. */
+.drawer-header {
+  flex-wrap: wrap;
+}
+.drawer-header h2 {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

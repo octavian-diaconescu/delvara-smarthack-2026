@@ -1,30 +1,28 @@
-import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { LanguageProvider } from './i18n'
+import { DashboardPage } from './pages/DashboardPage'
+import { HistoryPage } from './pages/HistoryPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ScanDetailPage } from './pages/ScanDetailPage'
+import { ScansPage } from './pages/ScansPage'
+import { SettingsPage } from './pages/SettingsPage'
 
-type Health = { status?: unknown; version?: unknown }
-
+/** The router itself (BrowserRouter / MemoryRouter) is supplied by main.tsx or the tests. */
 function App() {
-  const [apiState, setApiState] = useState('Checking API…')
-
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/health', { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const body = (await res.json()) as Health
-        setApiState(`API: ${String(body.status)} (version ${String(body.version)})`)
-      })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return
-        setApiState('API unreachable')
-      })
-    return () => controller.abort()
-  }, [])
-
   return (
-    <main>
-      <h1>Delvara</h1>
-      <p role="status">{apiState}</p>
-    </main>
+    <LanguageProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="scans" element={<ScansPage />} />
+          <Route path="scans/:id" element={<ScanDetailPage />} />
+          <Route path="history" element={<HistoryPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </LanguageProvider>
   )
 }
 
